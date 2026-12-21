@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quadratic Chabauty for X_ns+(N)</title><link rel="stylesheet" href="/assets/katex/katex.min.css"><link rel="stylesheet" href="/assets/ui.css"><script src="/assets/katex/katex.min.js"></script><script src="/assets/math.js"></script></head>
+<body><main><header><h1 id="title">Quadratic Chabauty for <span data-tex="X_{\mathrm{ns}}^{+}(N)"></span></h1><img class="title-rule" src="/assets/title-rule.svg" alt="" aria-hidden="true"></header>
+<form id="levelForm" class="panel"><div class="section-head"><span class="step">00</span><h2>Level</h2><span class="section-meta">Levels with geometric data in this kit</span></div><input id="level" type="hidden" aria-hidden="true"><div id="levelButtons" class="choices" role="group" aria-label="Level N"><span class="muted">Loading levels…</span></div><p id="levelError" class="error" aria-live="polite"></p></form>
+<section id="models" class="panel" hidden><form id="modelForm"><div class="section-head"><span class="step">01</span><h2>Model and prime</h2><span id="modelMeta" class="section-meta"></span></div><div class="curve-summary"><p id="curveGenus"></p><div id="genusDrawing" class="genus-drawing"></div></div><div class="scroll"><table class="models-table"><thead><tr><th>Model</th><th>Degrees <span data-tex="x\,/\,y\,/\,\mathrm{total}"></span></th><th>Discriminant / radical degree</th><th>Coefficient digits</th><th>Admissible primes</th><th class="check">Select</th></tr></thead><tbody id="modelRows"></tbody></table></div><div class="action-row"><label>Prime <span data-tex="p="></span> <input id="prime" type="number" min="3" value="3" aria-label="Working prime"></label><span class="tag" id="primeRec">Recommended: 3</span></div><div class="action-row"><button>Continue to points and settings</button></div><p id="modelError" class="error" aria-live="polite"></p></form></section>
+<section id="settings" class="panel" hidden><div class="section-head"><span class="step">02</span><h2>Residue disks and global points</h2><span id="pointMeta" class="section-meta"></span></div><div id="coverage" class="disk-summary"></div><div id="diskGrid" class="disk-grid" aria-label="Residue disks and their known global points"></div><div class="scroll"><table id="points" class="point-table"></table></div><div id="pointNote" class="point-note"></div>
+<div class="parameter-grid"><div class="parameter wide"><span class="parameter-title">Precisions:</span><div class="precision-options"><label for="working">p-adic</label><input id="working" type="number" value="30" min="1" inputmode="numeric" class="precision-input"><label for="series">power series</label><input id="series" type="number" value="60" min="1" inputmode="numeric" class="precision-input"></div></div>
+<div class="parameter wide"><span id="rankQuestion" class="parameter-title"></span><div class="choices stacked-choices" role="group" aria-labelledby="rankQuestion"><label><input class="rank" type="checkbox" value="Yes">Yes</label><label><input class="rank" type="checkbox" value="No">No (conditional run)</label></div></div>
+<div class="parameter wide"><span id="splittingLabel" class="parameter-title">Hodge splitting</span><div class="choices stacked-choices" role="group" aria-labelledby="splittingLabel"><label><input type="checkbox" name="splitting" value="hecke_equivariant" aria-label="T-p-equivariant splitting" checked><span><span data-tex="T_p"></span>-equivariant</span><span class="rec">Recommended</span></label><label><input id="unitRoot" type="checkbox" name="splitting" value="unit_root">Unit-root</label></div></div>
+<div class="parameter wide budget-parameter"><label for="budget">Execution budget</label><div class="choices"><select id="budget"><option value="unlimited">Unlimited</option><option value="finite">Finite CPU budget</option></select><span id="cpuField" hidden><input id="cpu_hours" type="number" min="0.001" value="1" step="0.1" aria-label="CPU hours"> hours</span></div></div>
+<div class="parameter wide" id="coverageParameter"><span class="parameter-title">Chart coverage</span><div id="coverageContent" class="choices stacked-choices" aria-live="polite"></div></div></div>
+<div id="previewNotice" class="preview-notice"></div><div class="action-row"><button id="submit">Submit and start run</button></div><p id="result" class="error" aria-live="polite"></p></section></main>
+<script>
+const $=id=>document.getElementById(id), M=QCMath, math=t=>M.html(t), esc=M.escape;
+let data,selected,profile,precisionContext,primeTouched=false;const submissionId=crypto.randomUUID().replaceAll('-','');
+const pointLabel=p=>math('P_{'+p.number+'}');
+function surfaceDrawing(genus){
+ const width=Math.max(168,Math.min(360,44+genus*25));
+ const gap=(width-10)/genus, radius=Math.min(17,gap*.42), neck=radius*.78;
+ const height=2*radius+12, y=height/2, top=y-radius, bottom=y+radius;
+ const centers=Array.from({length:genus},(_,i)=>5+(i+.5)*gap);
+ const first=centers[0],last=centers[genus-1];
+ const cap=gap*.5*.5523;
+ const outline=[`M 5 ${y} C 5 ${y-radius*.5523} ${first-cap} ${top} ${first} ${top}`];
+ for(let i=0;i<genus-1;i++){
+  const x=centers[i];
+  outline.push(`C ${x+gap/6} ${top} ${x+gap/3} ${y-neck} ${x+gap/2} ${y-neck} S ${x+gap*5/6} ${top} ${x+gap} ${top}`);
+ }
+ outline.push(`C ${last+cap} ${top} ${width-5} ${y-radius*.5523} ${width-5} ${y} C ${width-5} ${y+radius*.5523} ${last+cap} ${bottom} ${last} ${bottom}`);
+ for(let i=genus-1;i>0;i--){
+  const x=centers[i];
+  outline.push(`C ${x-gap/6} ${bottom} ${x-gap/3} ${y+neck} ${x-gap/2} ${y+neck} S ${x-gap*5/6} ${bottom} ${x-gap} ${bottom}`);
+ }
+ outline.push(`C ${first-cap} ${bottom} 5 ${y+radius*.5523} 5 ${y} Z`);
+ // Draw every handle, with two crossing rim curves and a small almond-shaped opening.
+ const rx=gap*.22,ry=radius*.18,rim=Math.min(2,gap*.05);
+ const holes=centers.map(x=>`<path data-handle="true" d="M ${x-rx} ${y} Q ${x} ${y-2*ry} ${x+rx} ${y} M ${x-rx-rim} ${y-ry*.55} Q ${x} ${y+2.3*ry} ${x+rx+rim} ${y-ry*.55}"/>`).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Riemann surface of genus ${genus}, with ${genus} holes" fill="none" stroke="#475c50" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="${outline.join(' ')}"/>${holes}</svg>`;
+}
+function displayPoints(){
+ const kindOrder={good_affine:0,finite_bad_boundary:1,infinity:2};
+ const disks=[...profile.coverage].sort((a,b)=>kindOrder[a.kind]-kindOrder[b.kind]);
+ const diskNumbers=new Map(disks.map((d,i)=>[d.disk_id,i+1]));
+ $('coverage').innerHTML='<p>Total number of disks: <strong>'+math(String(disks.length))+'</strong></p><p><span class="good">'+math(String(profile.counts.good_affine))+' <strong>good</strong> affine disks</span>, &nbsp;<span class="bad">'+math(String(profile.counts.finite_bad_boundary))+' <strong>bad</strong> disks</span>, &nbsp;<span class="infinite">'+math(String(profile.counts.infinity))+' <strong>infinite</strong> disks</span></p>';
+ $('diskGrid').innerHTML=disks.map((d,index)=>{
+  const points=profile.all_points.filter(p=>p.disk_id===d.disk_id),kind=d.kind==='good_affine'?'good':d.kind==='infinity'?'infinite':'bad';
+  const residue=d.x!==null?'('+d.x+','+d.y+')':d.projective?'['+d.projective.join(':')+']':'\\infty';
+  const pips=points.map((p,i)=>{const a=2*Math.PI*i/points.length-Math.PI/2, radius=points.length===1?0:points.length>2?28:25;return '<span class="point-pip" data-point="'+esc(p.id)+'" style="left:'+(50+radius*Math.cos(a))+'%;top:'+(50+radius*Math.sin(a))+'%">'+pointLabel(p)+'</span>'}).join('');
+  return '<div class="disk-tile disk-'+kind+'" aria-label="Disk '+(index+1)+', '+kind+', '+points.length+' known points"><div class="disk-title">'+math('D_{'+(index+1)+'}')+'</div><div class="disk-orb">'+pips+'</div>'+(d.kind==='infinity'?'':'<div class="disk-residue">'+math(residue)+'</div>')+'</div>';
+ }).join('');
+ $('points').innerHTML='<thead><tr><th>Point</th><th>Coordinates</th><th>CM discriminant</th><th>'+math('j\\bmod p')+'</th><th>Disk</th><th class="check">Base point</th><th class="check">Control points</th></tr></thead><tbody>'+profile.all_points.map(p=>{
+  const usable=p.usable, coordinates=p.coordinates?'('+p.coordinates.map(v=>M.rational(v)).join(',')+')':'['+(p.projective||[]).map(M.rational).join(':')+']';
+  const kind=profile.coverage.find(d=>d.disk_id===p.disk_id)?.kind;
+  const color=kind==='good_affine'?'good':kind==='infinity'?'infinite':'bad';
+  const j=p.j_mod_p==='infinity'?'\\infty':p.j_mod_p??'\\text{unknown}';
+  return '<tr data-point="'+esc(p.id)+'" class="'+(usable?'':'unavailable')+'"><td>'+pointLabel(p)+'</td><td>'+math(coordinates)+'</td><td>'+math(p.cm_discriminant||'\\text{unknown}')+'</td><td>'+math(j)+'</td><td class="'+color+'">'+math('D_{'+diskNumbers.get(p.disk_id)+'}')+'</td><td class="check"><input class="base" type="checkbox" value="'+esc(p.id)+'" aria-label="Base point P'+p.number+'" '+(!usable?'disabled ':'')+'></td><td class="check"><input class="control" type="checkbox" value="'+esc(p.id)+'" aria-label="Control point P'+p.number+'" '+(!usable?'disabled ':'')+'></td></tr>';
+ }).join('')+'</tbody>';
+ document.querySelectorAll('#points input.base,#points input.control').forEach(c=>c.onchange=()=>{if(c.className==='base'&&c.checked){document.querySelectorAll('#points input.base').forEach(b=>b.checked=b===c);document.querySelectorAll('#points input.control').forEach(b=>{if(b.value===c.value)b.checked=false})}updateChoices()});
+ updateChoices();
+}
+function updateChoices(){
+ const base=document.querySelector('#points input.base:checked')?.value,controls=[...document.querySelectorAll('#points input.control:checked')].map(c=>c.value),maximum=profile.control_limit.maximum??0,minimum=profile.control_limit.minimum_fitting_points;
+ document.querySelectorAll('#points input.control').forEach(c=>{const usable=profile.all_points.find(p=>p.id===c.value).usable;c.disabled=!usable||c.value===base||minimum==null||(!c.checked&&controls.length>=maximum)});
+ document.querySelectorAll('#points tbody tr').forEach(row=>{row.classList.toggle('is-base',row.dataset.point===base);row.classList.toggle('is-control',controls.includes(row.dataset.point))});
+ document.querySelectorAll('.point-pip').forEach(node=>{node.classList.toggle('base-marker',node.dataset.point===base);node.classList.toggle('control-marker',controls.includes(node.dataset.point))});
+ const training=profile.points.length-(base?1:0)-controls.length;
+ $('pointNote').innerHTML='<span>Fitting points: '+(base?math(String(training)):'—')+' / '+math('2')+'</span><span>Control points: '+math(String(controls.length))+' / '+math(String(maximum))+'</span>'+(base&&training===2?'<span>Fitting: '+profile.points.filter(p=>p.id!==base&&!controls.includes(p.id)).map(pointLabel).join(', ')+'</span>':'<span>Leave exactly two non-base points for fitting; select all others as controls.</span>');
+ const execution=profile.execution||{status:'blocked',message:'Execution prerequisites are unavailable.'};
+ $('submit').disabled=!base||!document.querySelector('.rank:checked')||minimum==null||training!==2||!profile.control_limit.count_feasible||execution.status!=='ready';
+ $('result').textContent=execution.status!=='ready'?execution.message:!profile.control_limit.count_feasible?'Too few usable points or correspondences for a two-point height fit.':'';
+}
+function coverageSuggestion(){
+ // Fills the "Chart coverage" parameter row: uncovered disks of the chosen chart
+ // at the chosen prime, and other models at the same prime that would cover them.
+ const prime=Number($('prime').value),unc=profile.coverage.filter(d=>d.kind!=='good_affine'),n=unc.length,total=profile.coverage.length;
+ const lines=[];
+ if(!n){lines.push('<span class="good">All '+total+' residue disks at '+math('p='+prime)+' are good affine on this model; no second chart is needed.</span>')}
+ else{
+  const ids=new Set(unc.map(d=>d.disk_id));
+  const rows=data.models.filter(m=>m.model!==selected).map(m=>{const pr=data.profiles[m.model+':'+prime];if(!pr)return null;const good=new Set(pr.coverage.filter(d=>d.kind==='good_affine').map(d=>d.disk_id));const covered=[...ids].filter(id=>good.has(id)).length;const feasible=(m.fitting_primes||[]).includes(prime)&&pr.control_limit&&pr.control_limit.count_feasible;return {model:m.model,name:m.path.split('/').pop(),covered:covered,left:n-covered,feasible:feasible}}).filter(Boolean).sort((a,b)=>(a.left-b.left)||(b.feasible-a.feasible));
+  lines.push('<span>'+n+' of '+total+' residue disks at '+math('p='+prime)+' not covered: <span class="bad">'+unc.filter(d=>d.kind==='finite_bad_boundary').length+' bad</span>, <span class="infinite">'+unc.filter(d=>d.kind==='infinity').length+' infinite</span>.</span>');
+  if(!rows.length)lines.push('<span class="muted">No other model has a certified preview at this prime.</span>');
+  else{
+   const full=rows.filter(r=>r.left===0);
+   lines.push('<span>'+(full.length?'Second model at the same prime covering all missing disks:':'No single second model covers all missing disks at this prime; best candidates:')+'</span>');
+   rows.slice(0,full.length||3).forEach(r=>lines.push('<span>'+esc(r.name)+': covers '+r.covered+' of '+n+(r.left?', leaves '+r.left:'')+(r.feasible?'':' <span class="muted">(not fitting-feasible at this prime: cannot be run)</span>')+'</span>'));
+   lines.push('<span class="muted">Coverage is necessary, not sufficient: both runs must pass fitting rank, control recovery and precision checks, and the two candidate lists must be intersected by hand.</span>');
+  }
+ }
+ $('coverageContent').innerHTML=lines.join('');
+}
+function previewNotice(){
+ const description=profile.fresh?'Disk classifications and point reductions computed afresh.':profile.launch_scope==='fresh_preparation_required'?'Certified geometric dataset. Fresh preparation will run after submission.':'Certified geometric dataset.';
+ let copy=(prefill.get('complement_of')?'<p><strong>Complementary run</strong> for <a href="/run?run='+esc(prefill.get('complement_of'))+'">run '+esc(prefill.get('complement_of').slice(0,8))+'</a>: same prime; its base and controls were preselected where usable on this model. Confirm the point roles and settings, then submit. The disk-by-disk combination appears on the new run page when it finishes.</p>':'')+'<p>'+description+'</p>';
+ const timing=profile.precomputation_timings;
+ if(timing){
+  const rows=timing.measurements,seconds=value=>Number.isFinite(value)?value.toFixed(2)+' s':'not recorded';
+  const total=key=>rows.length&&rows.every(row=>Number.isFinite(row[key]))?seconds(rows.reduce((sum,row)=>sum+row[key],0)):'not recorded';
+  copy+='<p>Additional menu precomputation ('+esc(timing.purpose)+'): <strong>'+total('cpu_seconds')+' CPU; '+total('wall_seconds')+' wall</strong>.</p>';
+  copy+='<p>'+(timing.scope==='counts_only'?'Measured for the count calculation.':timing.scope==='prime_batch'?'Measured for the whole prime batch.':rows.length?'Full source-preparation totals across '+rows.length+' earlier runs; the count calculation was not timed separately.':'No separate timing was recorded.')+' These counts are recomputed after submission.</p>';
+  if(rows.length)copy+='<details><summary>Source timings</summary><table><thead><tr><th>Source computation</th><th class="number">CPU time</th><th class="number">Wall time</th></tr></thead><tbody>'+rows.map(row=>'<tr><td>'+esc(row.label)+'</td><td class="number">'+seconds(row.cpu_seconds)+'</td><td class="number">'+seconds(row.wall_seconds)+'</td></tr>').join('')+'</tbody></table></details>';
+ }
+ $('previewNotice').innerHTML=copy;
+}
+async function showSettings(){
+ $('modelError').textContent='';const chosen=selected,prime=Number($('prime').value);
+ try{const response=await fetch('/profile?level='+data.level+'&model='+encodeURIComponent(chosen)+'&prime='+prime);const value=await response.json();if(!response.ok)throw Error(value.error);if(selected!==chosen||Number($('prime').value)!==prime)return;profile=value}catch(error){$('modelError').textContent=error.message;return}
+ $('settings').hidden=false;$('pointMeta').innerHTML=math('p='+prime);displayPoints();$('unitRoot').disabled=profile.ordinarity.ordinary!==true;
+ if($('unitRoot').disabled&&$('unitRoot').checked){$('unitRoot').checked=false;document.querySelector('[name=splitting][value=hecke_equivariant]').checked=true}
+ const context=data.level+':'+chosen+':'+prime;
+ if(precisionContext!==context){$('working').value=30;$('series').value=60;precisionContext=context}
+ previewNotice();coverageSuggestion();
+ $('settings').scrollIntoView({block:'start'});
+}
+document.querySelectorAll('.rank').forEach(c=>c.onchange=()=>{if(c.checked)document.querySelectorAll('.rank').forEach(b=>b.checked=b===c);if(profile)updateChoices()});
+document.querySelectorAll('[name=splitting]').forEach(c=>c.onchange=()=>{if(c.checked)document.querySelectorAll('[name=splitting]').forEach(other=>other.checked=other===c);else c.checked=true});
+$('prime').onchange=()=>{$('settings').hidden=true};$('prime').oninput=()=>{primeTouched=true};$('budget').onchange=()=>{$('cpuField').hidden=$('budget').value==='unlimited'};
+$('submit').onclick=async()=>{
+ $('submit').disabled=true;$('result').textContent='Starting fresh validation and QCMod…';
+ const choice={submission_id:submissionId,model:selected,prime:Number($('prime').value),base:document.querySelector('#points input.base:checked')?.value||null,controls:[...document.querySelectorAll('#points input.control:checked')].map(c=>c.value),rank:document.querySelector('.rank:checked')?.value,level:data.level,splitting:document.querySelector('[name=splitting]:checked').value,logarithm:'iwasawa',budget:$('budget').value,cpu_hours:Number($('cpu_hours').value),working:Number($('working').value),series:Number($('series').value),complement_of:prefill.get('complement_of')||undefined};
+ try{const response=await fetch('/choices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(choice)}),value=await response.json();if(!response.ok)throw Error(value.error);location.assign(value.url)}catch(error){updateChoices();$('result').textContent=error.message}
+};
+// Prerequisite completion can enable this exact selection without clearing it.
+setInterval(async()=>{
+ if(!profile||$('settings').hidden||profile.execution?.status==='ready')return;
+ const level=data.level,chosen=selected,prime=Number($('prime').value);
+ try{const response=await fetch('/readiness?level='+level),value=await response.json();
+  if(response.ok&&data.level===level&&selected===chosen&&Number($('prime').value)===prime){profile.execution=value;updateChoices()}
+ }catch(error){/* Keep the last verified state while the server restarts. */}
+},10000);
+async function loadLevel(){
+ const response=await fetch('/menu?level='+encodeURIComponent($('level').value)),value=await response.json();if(!response.ok||!value.models.length)throw Error('No data available');data=value;selected=null;$('settings').hidden=true;
+ // Prefer a unipatch (every residue disk good affine, fitting feasible) as the recommendation; among those the smallest model (lowest y-degree, then smallest discriminant degree, then smallest prime), since model size dominates the running time.
+ const allGood=[];value.models.forEach(m=>(m.certified_primes||[]).forEach(q=>{const pr=value.profiles[m.model+':'+q];if(pr&&pr.counts&&pr.counts.finite_bad_boundary+pr.counts.infinity===0&&(m.fitting_primes||[]).includes(q)&&pr.control_limit&&pr.control_limit.count_feasible)allGood.push({model:m,prime:q})}));
+ value.allGoodRecommended=false;if(allGood.length&&!value.recommendation?.override){allGood.sort((a,b)=>(a.model.degree_y-b.model.degree_y)||(a.model.discriminant_degree-b.model.discriminant_degree)||(a.prime-b.prime));value.recommended=allGood[0].model.model;allGood[0].model.recommended_prime=allGood[0].prime;value.allGoodRecommended=true}$('models').hidden=false;$('modelMeta').innerHTML=math('N='+value.level);primeTouched=false;{const rm=value.models.find(x=>x.model===value.recommended);if(rm&&rm.recommended_prime){$('prime').value=rm.recommended_prime;$('primeRec').textContent='Recommended: '+rm.recommended_prime;$('primeRec').hidden=false}else $('primeRec').hidden=true}
+ M.title(value.level);
+ $('curveGenus').innerHTML='This curve has genus '+math(String(value.genus))+'.';
+ $('genusDrawing').innerHTML=surfaceDrawing(value.genus);
+ $('rankQuestion').innerHTML='Have you proved that the Jacobian has rank '+math('r='+value.genus)+'?';
+ $('modelRows').innerHTML=value.models.map(m=>'<tr data-model="'+esc(m.model)+'"><td><a class="model-link" href="/model?level='+value.level+'&id='+encodeURIComponent(m.model)+'" target="_blank">'+esc(m.path.split('/').pop())+'</a>'+(m.model===value.recommended?'<span class="tag" title="'+esc(value.recommendation?.note||'')+'">'+(value.recommendation?.override?'Recommended at p='+m.recommended_prime+' (verified to finish; complementary model: '+esc((value.models.find(x=>x.model===value.recommendation.complement)||{path:value.recommendation.complement||''}).path.split('/').pop())+')':value.allGoodRecommended?'Recommended (unipatch at p='+m.recommended_prime+')':'Recommended')+'</span>':'')+'</td><td>'+math(m.degree_x+' / '+m.degree_y+' / '+m.total_degree)+'</td><td>'+math(m.discriminant_degree+' / '+m.radical_degree)+'</td><td>'+math(String(Math.max(...m.coefficient_digits)))+'</td><td>'+(m.certified_primes.length?m.certified_primes.map(q=>{const c=(value.profiles[m.model+':'+q]||{}).counts;const t=c?('p='+q+': '+(c.finite_bad_boundary+c.infinity)+' of '+c.proper+' residue disks not covered by this chart ('+c.finite_bad_boundary+' bad affine, '+c.infinity+' at infinity); '+c.good_affine+' good affine'):('p='+q+': no disk preview');const allgood=c&&(c.finite_bad_boundary+c.infinity)===0;return '<span class="prime-hover'+(allgood?' good':'')+'" title="'+esc(allgood?t+'; all residue disks covered (unipatch)':t)+'" style="cursor:help;text-decoration:underline dotted'+(allgood?';font-weight:600':'')+'">'+math(String(q))+'</span>'}).join(', '):'<span class="muted">Preparation pending</span>')+'</td><td class="check"><input class="model" type="checkbox" value="'+esc(m.model)+'" aria-label="Select '+esc(m.model)+'" '+(!m.certified_primes.length?'disabled':'')+'></td></tr>').join('');
+ document.querySelectorAll('.model').forEach(c=>c.onchange=()=>{selected=c.checked?c.value:null;if(selected){const m=data.models.find(model=>model.model===selected);if(!primeTouched||!m.fitting_primes.includes(Number($('prime').value)))$('prime').value=m.recommended_prime??m.certified_primes[0];$('primeRec').textContent='Recommended: '+m.recommended_prime;$('primeRec').hidden=!m.recommended_prime}document.querySelectorAll('.model').forEach(b=>{b.checked=b===c&&c.checked;b.closest('tr').classList.toggle('selected-model',b.checked)});$('settings').hidden=true});
+ precisionContext=null;document.querySelectorAll('.rank').forEach(c=>c.checked=c.value===value.remembered_rank);$('budget').value='unlimited';$('budget').onchange();
+}
+async function loadLevels(){
+ try{const response=await fetch('/levels'),rows=await response.json();if(!response.ok)throw Error('unavailable');
+  $('levelButtons').innerHTML=rows.map(r=>{const ag=(r.unipatches||[]).length;const hint=!r.available?'no data':(r.runnable?'genus '+r.genus+', '+r.models+' models'+(ag?', '+ag+(ag===1?' unipatch':' unipatches'):''):'genus '+r.genus+', '+r.models+' models, viewing only');
+   return '<button type="button" class="level-button'+(r.runnable?'':' secondary-button')+'" data-level="'+r.level+'" '+(r.available?'':'disabled')+' title="'+esc(hint)+'">'+math('N='+r.level)+'<small class="muted" style="display:block;font-size:10px">'+esc(hint)+'</small></button>'}).join('');
+  document.querySelectorAll('.level-button').forEach(b=>b.onclick=async()=>{$('level').value=b.dataset.level;document.querySelectorAll('.level-button').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.style.outline=x===b?'3px solid var(--green)':''});$('levelForm').requestSubmit()});
+ }catch(error){$('levelButtons').innerHTML='<span class="error">Levels unavailable: '+esc(error.message)+'</span>'}
+}
+const prefill=new URLSearchParams(location.search);
+async function applyPrefill(){
+ if(!prefill.get('level'))return;
+ try{$('level').value=prefill.get('level');document.querySelectorAll('.level-button').forEach(x=>{const on=x.dataset.level===prefill.get('level');x.setAttribute('aria-pressed',on);x.style.outline=on?'3px solid var(--green)':''});await loadLevel();
+  if(prefill.get('stage')==='level'){$('models').scrollIntoView({block:'start'});return}
+  const cb=document.querySelector('.model[value="'+CSS.escape(prefill.get('model')||'')+'"]');if(!cb||cb.disabled)return;cb.checked=true;cb.onchange();
+  if(prefill.get('prime'))$('prime').value=prefill.get('prime');
+  if(prefill.get('stage')==='model'){$('models').scrollIntoView({block:'start'});return}
+  await showSettings();
+  if(prefill.get('working'))$('working').value=prefill.get('working');if(prefill.get('series'))$('series').value=prefill.get('series');
+  const base=document.querySelector('#points input.base[value="'+CSS.escape(prefill.get('base')||'')+'"]');if(base&&!base.disabled){base.checked=true;base.onchange()}
+  for(const id of (prefill.get('controls')||'').split(',').filter(Boolean)){const c=document.querySelector('#points input.control[value="'+CSS.escape(id)+'"]');if(c&&!c.disabled){c.checked=true;c.onchange()}}
+  const rank=document.querySelector('.rank[value="'+CSS.escape(prefill.get('rank')||'')+'"]');if(rank){rank.checked=true;rank.onchange()}
+ }catch(error){$('levelError').textContent='Prefill failed: '+error.message}
+}
+$('levelForm').onsubmit=async event=>{event.preventDefault();const level=Number($('level').value);M.title(Number.isSafeInteger(level)&&level>0?level:'N');$('levelError').textContent='';$('models').hidden=true;$('settings').hidden=true;try{await loadLevel()}catch(error){$('levelError').textContent='No data available'}};
+$('modelForm').onsubmit=async event=>{event.preventDefault();$('modelError').textContent='';if(!selected){$('modelError').textContent='Select a model.';return}await showSettings()};
+M.render();
+loadLevels().then(applyPrefill);
+</script></body></html>

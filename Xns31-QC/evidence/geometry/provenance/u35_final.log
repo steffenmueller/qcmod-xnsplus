@@ -1,0 +1,35 @@
+coordinates of Y in the balanced basis (b_1 = 1, b_2, b_3 of pole order 2, b_4..b_16 of pole order 3):
+[
+-33*x^3 - 384*x^2 - 312*x + 256,
+-16*x - 31,
+4*x,
+2418,
+155,
+-1395,
+-310,
+1519,
+-1240,
+-1922,
+-4061,
+-1023,
+-3348,
+-806,
+-31,
+-961
+]
+Q monic: deg_y 16, deg_x 35, x-degrees of the coefficients [ 0, 3, 6, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35 ], terms 334, denominators [ <2, 4> ], max numerator bits 164, total bits 36411
+disc_y Q: degree 564, <degree, multiplicity> [ <86, 1>, <239, 2> ]
+r_Q: degree 325; mod 13: degree 325, squarefree true, roots in F_13: 0; good disks 21 of 21 [ <0, 4>, <1, 0>, <2, 1>, <3, 1>, <4, 2>, <5, 2>, <6, 1>, <7, 1>, <8, 3>, <9, 2>, <10, 1>, <11, 1>, <12, 2> ]
+rational points (D, x, Y): [
+[ -4, 0, 235 ],
+[ -7, -1/3, -305/9 ],
+[ -8, -1/3, 46/3 ],
+[ -16, -2/3, 193/3 ],
+[ -19, -1/2, 493/4 ],
+[ -28, -1, 83 ],
+[ -67, -2/3, -25/27 ],
+[ -163, -2, -1646 ]
+]
+8 points on Q = 0, residue disks distinct: true
+Q mod 13: genus 28, places of degree 1, 2: 21, 260 (Hecke 21, 260); infinity <degree, e>: [ <3, 1>, <5, 1>, <8, 1> ]
+U35_DONE cpu 8.010

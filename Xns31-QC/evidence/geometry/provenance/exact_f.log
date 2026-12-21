@@ -1,0 +1,6 @@
+f: 323 terms, max |coeff| 89 bits
+orders (after the shift) of A, B, G at the cusp: 0 0 0  [0.2 s]
+powers done, max bits 2747  [1.5 s]
+Phi/q^66 : first non-vanishing q-coefficient below q^238: None   (max coefficient bits 3057)  [3.8 s]
+EXACT: Phi/q^66 = O(q^238), 15*238 = 3570 > 3564 = deg K^66  ==>  f(x,y) = 0 on X_ns^+(31)   PROVED
+negative control (coefficient of x^3 y^5 increased by 1): order 0 (a number = detected)

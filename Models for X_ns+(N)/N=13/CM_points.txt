@@ -1,0 +1,31 @@
+// X_ns^+(13): all rational CM points. Magma-loadable text table.
+// No base point, correspondence, height or run setting is stored here.
+// Fields of each CurveCMPoints entry: <stable_point_ID, D, j, component_key>.
+// component_key = <bad_prime, supersingular_j_residue, |Aut(E)/{+1,-1}|>.
+// Here every component_key is <13,5,1>, the unique horizontal component C_1.
+// The fresh graph potential index is H`ordinary_count+1, NOT the integer 1.
+// Match/verify the key and the single component against fresh BrandtData(13,ell).
+// To normalize at a chosen base b, subtract its entry from every point entry.
+// This yields zero for N=13 because every point and every possible base
+// belongs to this same horizontal component; no cached height is used.
+// Identification: Cremona--Banwait, Computing the modular curves,
+// 16 August 2013, sections 11.2, 11.3 and 11.5, pp.28--32:
+// https://johncremona.github.io/papers/X13.pdf
+// The nonsplit j-map values are transported via
+// Baran [A:B:C]=[Y+Z:X+Y:-Z] from the original cubic quartic.
+// Each label is checked also against its Hilbert class polynomial.
+// Exhaustion: rational j implies class number one; of the 13 such
+// imaginary quadratic orders exactly these seven are inert at 13.
+// These seven nonsplit CM points are explicitly evaluated in the source.
+// This is CM completeness, not a new determination of all rational points.
+CurveCMLevel:=13;
+CurveCMPoints:=[*
+  <"nsplus13-P001",-7,-3375,<13,5,1>>,
+  <"nsplus13-P002",-67,-147197952000,<13,5,1>>,
+  <"nsplus13-P003",-11,-32768,<13,5,1>>,
+  <"nsplus13-P004",-163,-262537412640768000,<13,5,1>>,
+  <"nsplus13-P005",-8,8000,<13,5,1>>,
+  <"nsplus13-P006",-28,16581375,<13,5,1>>,
+  <"nsplus13-P007",-19,-884736,<13,5,1>>
+*];
+// End of factual CM table.

@@ -1,0 +1,10 @@
+{
+ "LocalHeights_nsplus_metric.m": "45bf63b89d3ddbdfb2118ff32b44d8069b2506d6fd4fe68e04a22b583453e7ce",
+ "LocalHeights_nsplus_original.m": "51b637f3e13a6c3a9f8671621ef015ed377f73cdd950c1f7b74c425ae7f3b07d",
+ "source": "evidence/height of the N = 29 C17m3m4 run (byte-identical, except that one comment line of LocalHeights_nsplus_metric.m now names LocalHeights_nsplus_original.m instead of a local path)",
+ "adapted_drivers": {
+  "prepare.m": "level 29 to 31, genus 24 to 28, pairing dimension 27 to 28",
+  "verify_height.m": "level 31 constants; added common factor 1 and cyclicity of T_13 modulo 13"
+ },
+ "prepared_exact_sha256": "2cdd55d39071f834299a11fb4461c6be50c105bf7b4313f7304942e2d910d5b6"
+}

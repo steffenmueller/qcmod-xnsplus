@@ -1,0 +1,14 @@
+Code/QCMod/output/
+*.log
+.DS_Store
+Code/Data/
+__pycache__/
+*.pyc
+Code/native_profiles/
+!Code/QCMod/qc_Xns23_p37.log
+!Code/QCMod/qc_Xns19_p7.log
+!Xns29-QC/C17/qc_C17_p13.log
+!Xns29-QC/G19/qc_G19_p13.log
+!Xns31-QC/logs/*.log
+!Xns31-QC/evidence/geometry/provenance/*.log
+Xns31-QC/work/

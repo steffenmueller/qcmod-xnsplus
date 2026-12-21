@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 32" fill="none" stroke="#334e43" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="sprig">
+      <path d="M32 16C22 4 14 4 4 5C12 14 20 17 32 16Z M32 16C18 10 10 11 0 16C10 22 18 22 32 16Z M32 16C22 28 14 28 4 27C12 18 20 15 32 16Z"/>
+      <path d="M4 5L32 16L4 27 M0 16H32 M34 16L39 11L44 16L39 21Z M44 16L49 11L54 16L49 21Z"/>
+    </g>
+  </defs>
+  <use href="#sprig"/>
+  <path d="M54 16H566"/>
+  <use href="#sprig" transform="translate(620 0) scale(-1 1)"/>
+</svg>

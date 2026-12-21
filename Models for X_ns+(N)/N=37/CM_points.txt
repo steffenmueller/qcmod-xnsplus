@@ -1,0 +1,13 @@
+// X_ns^+(37): all four rational CM points, exactly identified.
+// Entry: <stable ID, order discriminant D, j, intrinsic horizontal key>.
+// Key: <bad prime, supersingular j mod N, |Aut(E)/{+1,-1}|>.
+// No CM adapter is included for N=37 in this repository.
+// All four specialize to the same intrinsic horizontal component j=8.
+// No base point, height, correspondence polynomial or run setting is stored.
+CurveCMLevel:=37;
+CurveCMPoints:=[*
+<"nsplus37-P001",-163,-262537412640768000,<37,8,1>>,
+<"nsplus37-P002",-43,-884736000,<37,8,1>>,
+<"nsplus37-P003",-19,-884736,<37,8,1>>,
+<"nsplus37-P004",-8,8000,<37,8,1>>
+*];

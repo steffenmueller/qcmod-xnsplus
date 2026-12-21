@@ -1,0 +1,24 @@
+// X_ns^+(23): complete rational CM list; Magma-loadable factual table.
+// Entry: <stable ID, order discriminant D, j, intrinsic horizontal key>.
+// Key: <bad prime, supersingular j mod23, |Aut(E)/{+1,-1}|>.
+// Three horizontal components: j=0,3,19; coarse weights3,2,1.
+// Match intrinsic keys to the freshly generated LocalHeights_nsplus.m graph.
+// No component index, base point, local height or run choice is stored.
+// Seven exact primary j-map evaluations on the canonical model;
+// invertible canonical isomorphism and trivial geometric automorphisms
+// (Gonzalez, JTNB29(2017), Prop3.2(1), p544) give modular control.
+// Primary source: Love--Studnia--Vonk modular_curve_db.m (not distributed),
+// LMFDB23.253.13.a.1 canonical model and degree253 j-map.
+// Certificates (not distributed): Geometric certificates/identification/N23_*.json.
+// Rational j has class number one; the seven inert orders below exhaust
+// rational CM points. No new all-rational-point determination is claimed.
+CurveCMLevel:=23;
+CurveCMPoints:=[*
+<"nsplus23-P001",-3,0,<23,0,3>>,
+<"nsplus23-P002",-4,1728,<23,3,2>>,
+<"nsplus23-P003",-8,8000,<23,19,1>>,
+<"nsplus23-P004",-12,54000,<23,19,1>>,
+<"nsplus23-P005",-16,287496,<23,19,1>>,
+<"nsplus23-P006",-27,-12288000,<23,3,2>>,
+<"nsplus23-P007",-163,-262537412640768000,<23,0,3>>
+*];

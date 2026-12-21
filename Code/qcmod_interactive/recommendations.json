@@ -1,0 +1,12 @@
+{
+  "purpose": "Menu recommendation overrides (display only). Each entry names a model/prime pair verified to finish on the current engine, together with a complementary model at the same prime whose run also finished and whose disk-by-disk combination gave a provable determination.",
+  "created": "2026-10-23",
+  "levels": {
+    "13": {"model": "n13_cubic_CMminus7", "prime": 7, "complement": "n13_cubic_center_2",
+           "evidence": {"run": "5b27cadfa8b44c499e0d737fda7f56dd", "complement_run": "bf3c8722cffb4dfaa8aeb50182107d26", "combined": "provable, 17 digits, 7 points"},
+           "note": "p=3 (the kit's static recommendation) fails: symplectic basis not integral."},
+    "17": {"model": "n17_quartic_2", "prime": 13, "complement": "n17_quartic_1",
+           "evidence": {"run": "ff27c377d2214e3eb82d8354ecaee167", "complement_run": "4ff00cb44eed422a95a78fd5b95131cf", "combined": "provable, 14 digits, 7 points"},
+           "note": "quartic_1 at p=13 is itself a unipatch and also finishes; the pair is recommended to exercise the complementary-chart step."}
+  }
+}

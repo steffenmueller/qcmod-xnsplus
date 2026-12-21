@@ -1,0 +1,2588 @@
+Loading "g24/params.m"
+G24_MAGMA_VERSION=2.29.7
+G24_PARAMS phase=qc N=40 stop=full memgb=94 save_static=true checkpoint_prefix=../work/checkpoints/g24
+Loading "qc_modular.m"
+Loading "proof_assembly/qc_modular.m"
+Loading "native_profile.m"
+Loading "coleman.m"
+Loading "precision_accounting/phase_timing.m"
+Loading "auxpolys.m"
+Loading "curve_geometry/auxpolys.m"
+Loading "coho.m"
+Loading "curve_geometry/coho.m"
+Loading "exact_linear_algebra.m"
+Loading "curve_geometry/exact_linear_algebra.m"
+Loading "curve_geometry/normalized_algebra.m"
+Loading "froblift.m"
+Loading "frobenius_structures/froblift.m"
+Loading "packed_product.m"
+Loading "frobenius_structures/packed_product.m"
+Loading "frobenius_structures/packed_batch.m"
+Loading "frobenius_structures/intrinsic_lift.m"
+Loading "reductions.m"
+Loading "frobenius_structures/reductions.m"
+Loading "finite_arithmetic.m"
+Loading "frobenius_structures/finite_arithmetic.m"
+Loading "singleintegrals.m"
+Loading "frobenius_structures/singleintegrals.m"
+Loading "model_precompute.m"
+Loading "curve_geometry/model_precompute.m"
+Loading "nodal_order.m"
+Loading "curve_geometry/nodal_order.m"
+Loading "fast_jordan.m"
+Loading "curve_geometry/fast_jordan.m"
+Loading "precision_accounting/working_precision.m"
+Loading "frobenius_structures/form_jobs.m"
+Loading "disk_computations/coleman_integrals.m"
+Loading "misc.m"
+Loading "disk_computations/misc.m"
+Loading "applications.m"
+Loading "proof_assembly/applications.m"
+Loading "disk_computations/normalized_fibre.m"
+Loading "symplectic_basis.m"
+Loading "hodge_structures/symplectic_basis.m"
+Loading "hecke_correspondence.m"
+Loading "frobenius_structures/hecke_correspondence.m"
+Loading "frobenius_structures/hecke_algebra.m"
+Loading "curve_geometry/modular_holomorphic.m"
+Loading "hodge.m"
+Loading "hodge_structures/hodge.m"
+Loading "infinity_connection.m"
+Loading "hodge_structures/infinity_connection.m"
+Loading "hodge_hybrid.m"
+Loading "hodge_structures/hodge_hybrid.m"
+Loading "frobenius.m"
+Loading "frobenius_structures/frobenius.m"
+Loading "height_calculations/hecke_heights.m"
+Loading "frobenius_structures/encoded_contractions.m"
+Loading "frobenius_structures/correspondence_reuse.m"
+Loading "frobenius_structures/bounded_family.m"
+Loading "frobenius_structures/component_products.m"
+Loading "heights.m"
+Loading "height_calculations/heights.m"
+Loading "transport_denominator.m"
+Loading "frobenius_structures/transport_denominator.m"
+Loading "height_calculations/shared_coordinates.m"
+Loading "second_patch_quartic.m"
+Loading "disk_computations/second_patch_quartic.m"
+Loading "height_pairing.m"
+Loading "height_calculations/height_pairing.m"
+Loading "height_calculations/adaptive_holdout.m"
+Loading "local_height_contract.m"
+Loading "height_calculations/local_height_contract.m"
+Loading "disk_computations/finite_splitting.m"
+Loading "check_Z.m"
+Loading "precision_accounting/audited_hodge.m"
+Loading "precision_accounting/audited_frobenius_reuse.m"
+Loading "proof_assembly/recovery_reuse.m"
+Loading "precision_accounting/audited_certificates.m"
+Loading "g24/model_g24.m"
+Loading "../model/patch.m"
+Loading "../model/points.m"
+Loading "g24/check_model.m"
+G24_MODEL_PASS patch=C17m3m4 p=13 deg_y=17 deg_x=12 deg_r=161 good_disks=14 rational_points=7
+Loading "../model/zero_away.m"
+C17_RECOVERY_PREFIX read=../work/checkpoints/g24_reuse_v1_padic300 write=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1 old_files_read_only=true algebra_read=../work/checkpoints/g24_reuse_v1_padic300 inverse_method=padic inverse_digits=300
+ Restored checkpoint ../work/checkpoints/g24_pilot_ready.bin.
+C17_REUSE h1_bundle reads=1 shared_quotient=true
+ Restored checkpoint ../work/checkpoints/g24_cohomology_static.bin.
+ Restored checkpoint ../work/checkpoints/g24_pilot_cpm.bin.
+ Restored checkpoint ../work/checkpoints/g24_data.bin.
+ Restored checkpoint ../work/checkpoints/g24_basis0.bin.
+ Restored checkpoint ../work/checkpoints/g24_basis1.bin.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_frob_basis_images.bin.
+G24_QC_POLICY patch=C17m3m4 adaptive=true algebra_correspondences=15 maximum_correspondences=15 pairing_dimension=27 all_nonbase_points=[
+[ 19/32, 7/24 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+] whole_correspondence_holdout=true good_disks=14 N=40
+C17_ADAPTIVE_RECOVERY required_algebra_and_hecke_verified=true
+PRECISION_AUDIT profile=qcmod_full_C17_v1 legacy_local_precision_reused=false exact_hodge_and_algebra_reused=true
+V7_PHASE begin part=proof_assembly label=QCModAffine cpu=848.550 wall=0.000
+V7_PHASE begin part=precision_accounting label=initial_precision cpu=848.550 wall=0.000
+V7_PHASE end part=precision_accounting label=initial_precision cpu=848.550 wall=0.000
+V7_PHASE begin part=curve_geometry label=static_and_cohomology cpu=848.550 wall=0.000
+EF_TIMING stage=auxpolys correspondence=0 cpu=20.120 p=13 N=40
+EF_PROFILE stage=v9_resume_static_geometry event=start
+EF_PROFILE stage=v9_resume_static_geometry event=end cpu=124.690 wall=124.990
+EF_TIMING stage=resume_static_geometry correspondence=0 cpu=124.690 p=13 N=40
+EFR9_RESUME_GEOMETRY source=supplied available=true
+EF_PROFILE stage=checkpoint_h1basis event=start
+EF_PROFILE stage=checkpoint_h1basis event=end cpu=3.350 wall=10.150
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_h1basis.bin.
+EF_PROFILE stage=checkpoint_g event=start
+EF_PROFILE stage=checkpoint_g event=end cpu=1.230 wall=1.230
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_g.bin.
+EF_PROFILE stage=checkpoint_r event=start
+EF_PROFILE stage=checkpoint_r event=end cpu=1.100 wall=1.110
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_r.bin.
+EF_PROFILE stage=checkpoint_W0 event=start
+EF_PROFILE stage=checkpoint_W0 event=end cpu=1.370 wall=1.690
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_W0.bin.
+V7_PHASE end part=curve_geometry label=static_and_cohomology cpu=1000.410 wall=159.350
+V7_PHASE begin part=hodge_structures label=cup_and_symplectic cpu=1000.410 wall=159.350
+EF_PROFILE stage=infinity_connection_context event=start
+EF_PROFILE stage=infinity_connection_context event=end cpu=86.340 wall=86.560
+EFR9_HODGE_GEOMETRY rational_infinity=true method=hybrid
+EF_TIMING stage=cup_product_matrix correspondence=0 cpu=0.000 p=13 N=40
+V7_PHASE end part=hodge_structures label=cup_and_symplectic cpu=1086.750 wall=245.910
+V7_PHASE begin part=curve_geometry label=cohomology_promotion cpu=1086.750 wall=245.910
+EF_TIMING stage=coleman_data correspondence=0 cpu=0 p=13 N=40
+EF_TIMING stage=frobenius_image_checkpoint_restore correspondence=0 cpu=0 p=13 N=40
+V7_PHASE begin part=precision_accounting label=max_prec cpu=1087.330 wall=246.490
+V7_PHASE end part=precision_accounting label=max_prec cpu=1087.340 wall=246.500
+PRECISION_AUDIT Coleman_required_Nmax=42 saved_Nmax=42 required_delta=0 saved_delta=0 pass=true
+V7_PHASE end part=curve_geometry label=cohomology_promotion cpu=1087.340 wall=246.500
+V7_PHASE begin part=precision_accounting label=point_series_bound cpu=1087.340 wall=246.500
+EF_PROFILE stage=point_series_precision event=start
+EF_PROFILE stage=point_series_precision event=end cpu=0.000 wall=0.000
+V7_PHASE end part=precision_accounting label=point_series_bound cpu=1087.340 wall=246.500
+V7_PHASE begin part=disk_computations label=points_and_disks cpu=1087.340 wall=246.500
+EF_PROFILE stage=rational_point_search_total event=start
+EF_PROFILE stage=qpoints_plane_search event=start
+EFR7_SUPPLIED_POINTS 7 Validated seeds; no completeness inferred
+EF_PROFILE stage=qpoints_plane_search event=end cpu=0.000 wall=0.000
+QPOINTS_PLANE_COUNT 7
+EF_PROFILE stage=qpoints_function_field event=start
+EF_PROFILE stage=qpoints_function_field event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=qpoints_basis_functions event=start
+EF_PROFILE stage=qpoints_basis_functions event=end cpu=0.510 wall=0.500
+EF_PROFILE stage=qpoints_fibre_1 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_1 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_1 event=end cpu=0.220 wall=0.220
+EFR9_RATIONAL_FIBRE index=1 method=squarefree_exact_roots certified=true
+EF_PROFILE stage=qpoints_fibre_1 event=end cpu=0.220 wall=0.220
+EF_PROFILE stage=qpoints_fibre_2 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_2 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_2 event=end cpu=0.000 wall=0.000
+EFR9_RATIONAL_FIBRE index=2 method=squarefree_exact_roots certified=true
+EF_PROFILE stage=qpoints_fibre_2 event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=qpoints_fibre_3 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_3 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_3 event=end cpu=0.250 wall=0.250
+EFR9_RATIONAL_FIBRE index=3 method=squarefree_exact_roots certified=true
+EF_PROFILE stage=qpoints_fibre_3 event=end cpu=0.250 wall=0.250
+EF_PROFILE stage=qpoints_fibre_4 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_4 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_4 event=end cpu=0.150 wall=0.150
+EFR9_RATIONAL_FIBRE index=4 method=squarefree_exact_roots certified=true
+EF_PROFILE stage=qpoints_fibre_4 event=end cpu=0.150 wall=0.150
+EF_PROFILE stage=qpoints_fibre_5 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_5 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_5 event=end cpu=0.170 wall=0.170
+EFR9_RATIONAL_FIBRE index=5 method=squarefree_exact_roots certified=true
+EF_PROFILE stage=qpoints_fibre_5 event=end cpu=0.170 wall=0.170
+EF_PROFILE stage=qpoints_fibre_6 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_6 event=start
+EF_PROFILE stage=v9_qpoints_direct_fibre_6 event=end cpu=0.270 wall=0.280
+EFR9_RATIONAL_FIBRE index=6 method=squarefree_exact_roots certified=true
+EF_PROFILE stage=qpoints_fibre_6 event=end cpu=0.270 wall=0.280
+EF_PROFILE stage=qpoints_infinite_places event=start
+EF_PROFILE stage=qpoints_infinite_places event=end cpu=74.320 wall=74.500
+EF_PROFILE stage=qpoints_infinite_evaluation event=start
+EF_PROFILE stage=qpoints_infinite_evaluation event=end cpu=3.330 wall=3.340
+EF_TIMING stage=rational_point_search correspondence=0 cpu=79.230 p=13 N=40
+EF_PROFILE stage=rational_point_search_total event=end cpu=79.230 wall=79.440
+EF_PROFILE stage=qp_normalized_residue_points event=start
+EF_PROFILE stage=qp_normalized_residue_points event=end cpu=3.570 wall=3.560
+EF_PROFILE stage=v9_qp_basis_inverse event=start
+EF_PROFILE stage=v9_qp_basis_inverse event=end cpu=40.590 wall=40.690
+Qp_points: 20 F_13-residue disks to lift; target precision N=40, Nfactor=1.50000000000000000000000000000, working precision=60.
+Qp_points: 8 supplied points will be used as seeds when they match residue disks; all remaining disks will still be completed.
+Qp_points: starting disk 1/20; inf=true; local-index=0; residue x=0; residue b=[ 1, 0, 0, 8, 7, 6, 4, 3, 0, 9, 4, 1, 4, 2, 1, 10, 5 ].
+WARNING: Qp_points: skipping infinite residue disk 1/20; local-index=0; residue x=0; residue b=[ 1, 0, 0, 8, 7, 6, 4, 3, 0, 9, 4, 1, 4, 2, 1, 10, 5 ].
+Qp_points: starting disk 2/20; inf=true; local-index=0; residue x=0; residue b=[ 1, 0, 0, 8, 8, 5, 3, 8, 0, 10, 7, 4, 6, 4, 0, 7, 11 ].
+WARNING: Qp_points: skipping infinite residue disk 2/20; local-index=0; residue x=0; residue b=[ 1, 0, 0, 8, 8, 5, 3, 8, 0, 10, 7, 4, 6, 4, 0, 7, 11 ].
+Qp_points: starting disk 3/20; inf=true; local-index=0; residue x=0; residue b=[ 1, 0, 0, 12, 3, 9, 3, 6, 0, 8, 2, 5, 9, 3, 6, 12, 7 ].
+Qp_points: disk 3/20 matched a supplied point; using it as the representative.
+WARNING: Qp_points: skipping infinite residue disk 3/20; local-index=0; residue x=0; residue b=[ 1, 0, 0, 12, 3, 9, 3, 6, 0, 8, 2, 5, 9, 3, 6, 12, 7 ].
+Qp_points: starting disk 4/20; inf=false; local-index=0; residue x=0; residue b=[ 1, 0, 0, 4, 10, 6, 4, 1, 0, 4, 12, 5, 12, 9, 5, 10, 12 ].
+Qp_points: disk 4/20 matched a supplied point; using it as the representative.
+Qp_points: found Qp point for disk 4/20; inf=false; bad=false; elapsed 0.010 seconds.
+Qp_points: starting disk 5/20; inf=false; local-index=0; residue x=4; residue b=[ 1, 12, 9, 7, 6, 8, 11, 3, 0, 6, 5, 1, 4, 2, 11, 12, 4 ].
+Qp_points: disk 5/20 was not supplied; constructing a representative.
+Qp_points: found Qp point for disk 5/20; inf=false; bad=false; elapsed 0.690 seconds.
+Qp_points: starting disk 6/20; inf=false; local-index=0; residue x=4; residue b=[ 1, 2, 1, 11, 0, 4, 5, 7, 10, 2, 11, 3, 6, 3, 5, 8, 2 ].
+Qp_points: disk 6/20 was not supplied; constructing a representative.
+Qp_points: found Qp point for disk 6/20; inf=false; bad=false; elapsed 0.690 seconds.
+Qp_points: starting disk 7/20; inf=false; local-index=0; residue x=8; residue b=[ 1, 9, 1, 6, 2, 7, 2, 5, 9, 3, 9, 7, 11, 12, 2, 9, 5 ].
+Qp_points: disk 7/20 matched a supplied point; using it as the representative.
+Qp_points: found Qp point for disk 7/20; inf=false; bad=false; elapsed 0.010 seconds.
+Qp_points: starting disk 8/20; inf=false; local-index=0; residue x=12; residue b=[ 1, 7, 8, 5, 12, 0, 10, 5, 11, 4, 10, 0, 1, 0, 9, 2, 12 ].
+Qp_points: disk 8/20 was not supplied; constructing a representative.
+Qp_points: found Qp point for disk 8/20; inf=false; bad=false; elapsed 0.690 seconds.
+QP_GOOD_AFFINE_ONLY_SKIP index=9 residue_x=9 finite_bad=true
+QP_GOOD_AFFINE_ONLY_SKIP index=10 residue_x=9 finite_bad=true
+QP_GOOD_AFFINE_ONLY_SKIP index=11 residue_x=9 finite_bad=true
+Qp_points: starting disk 12/20; inf=false; local-index=0; residue x=5; residue b=[ 1, 5, 7, 4, 9, 6, 6, 9, 5, 6, 12, 6, 5, 3, 11, 6, 2 ].
+Qp_points: disk 12/20 was not supplied; constructing a representative.
+Qp_points: found Qp point for disk 12/20; inf=false; bad=false; elapsed 0.690 seconds.
+Qp_points: starting disk 13/20; inf=false; local-index=0; residue x=10; residue b=[ 1, 0, 0, 10, 8, 1, 4, 11, 0, 2, 0, 1, 12, 0, 1, 3, 3 ].
+Qp_points: disk 13/20 was not supplied; constructing a representative.
+Qp_points: found Qp point for disk 13/20; inf=false; bad=false; elapsed 0.690 seconds.
+Qp_points: starting disk 14/20; inf=false; local-index=0; residue x=10; residue b=[ 1, 3, 7, 10, 9, 10, 2, 11, 6, 10, 3, 5, 7, 6, 1, 4, 12 ].
+Qp_points: disk 14/20 matched a supplied point; using it as the representative.
+Qp_points: found Qp point for disk 14/20; inf=false; bad=false; elapsed 0.010 seconds.
+Qp_points: starting disk 15/20; inf=false; local-index=0; residue x=10; residue b=[ 1, 6, 6, 10, 5, 12, 0, 2, 6, 11, 10, 6, 8, 8, 7, 4, 11 ].
+Qp_points: disk 15/20 was not supplied; constructing a representative.
+Qp_points: found Qp point for disk 15/20; inf=false; bad=false; elapsed 0.680 seconds.
+Qp_points: starting disk 16/20; inf=false; local-index=0; residue x=7; residue b=[ 1, 11, 4, 9, 12, 9, 9, 5, 8, 8, 0, 7, 12, 1, 4, 12, 9 ].
+Qp_points: disk 16/20 matched a supplied point; using it as the representative.
+Qp_points: found Qp point for disk 16/20; inf=false; bad=false; elapsed 0.010 seconds.
+Qp_points: starting disk 17/20; inf=false; local-index=0; residue x=7; residue b=[ 1, 10, 9, 8, 1, 3, 11, 11, 10, 2, 10, 4, 11, 2, 8, 4, 5 ].
+Qp_points: disk 17/20 was not supplied; constructing a representative.
+Qp_points: found Qp point for disk 17/20; inf=false; bad=false; elapsed 0.690 seconds.
+Qp_points: starting disk 18/20; inf=false; local-index=0; residue x=1; residue b=[ 1, 12, 4, 9, 5, 10, 10, 3, 4, 3, 10, 7, 1, 0, 8, 4, 4 ].
+Qp_points: disk 18/20 matched a supplied point; using it as the representative.
+Qp_points: found Qp point for disk 18/20; inf=false; bad=false; elapsed 0.000 seconds.
+Qp_points: starting disk 19/20; inf=false; local-index=0; residue x=1; residue b=[ 1, 3, 0, 0, 5, 3, 10, 4, 2, 0, 10, 0, 7, 7, 9, 2, 10 ].
+Qp_points: disk 19/20 matched a supplied point; using it as the representative.
+Qp_points: found Qp point for disk 19/20; inf=false; bad=false; elapsed 0.010 seconds.
+Qp_points: starting disk 20/20; inf=false; local-index=0; residue x=1; residue b=[ 1, 1, 11, 4, 9, 11, 3, 3, 3, 8, 7, 4, 12, 2, 5, 11, 7 ].
+Qp_points: disk 20/20 matched a supplied point; using it as the representative.
+Qp_points: found Qp point for disk 20/20; inf=false; bad=false; elapsed 0.000 seconds.
+Qp_points: completed 14 finite residue-disk representatives; skipped 3 infinite and 0 requested residue disks out of 20 total F_p disks.
+QP_GOOD_AFFINE_ONLY total=20 retained_good=14 skipped_finite_bad=3 skipped_infinite=3 skipped_requested=0
+EF_TIMING stage=qp_point_lifts correspondence=0 cpu=49.070 p=13 N=40
+EF_PROFILE stage=v9_rational_coordinate_recovery event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.070 wall=0.070
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.220 wall=0.220
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.020 wall=0.020
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.220 wall=0.220
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.020 wall=0.020
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.220 wall=0.230
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.020 wall=0.020
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.230 wall=0.220
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.010 wall=0.020
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.240 wall=0.230
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.020 wall=0.020
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.220 wall=0.220
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.020 wall=0.020
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.220 wall=0.230
+EF_PROFILE stage=v9_rational_coordinate_recovery event=end cpu=1.760 wall=1.760
+EF_PROFILE stage=v9_base_point_record event=start
+EF_PROFILE stage=v9_base_point_record event=end cpu=0.380 wall=0.390
+EF_PROFILE stage=v9_base_disk_lookup event=start
+EF_PROFILE stage=v9_base_disk_lookup event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v9_teichmueller_representatives event=start
+EF_PROFILE stage=v9_teichmueller_disk_1 event=start
+EF_PROFILE stage=v9_teichmueller_disk_1 event=end cpu=0.690 wall=0.690
+EF_PROFILE stage=v9_teichmueller_disk_2 event=start
+EF_PROFILE stage=v9_teichmueller_disk_2 event=end cpu=0.700 wall=0.700
+EF_PROFILE stage=v9_teichmueller_disk_3 event=start
+EF_PROFILE stage=v9_teichmueller_disk_3 event=end cpu=0.700 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_4 event=start
+EF_PROFILE stage=v9_teichmueller_disk_4 event=end cpu=0.720 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_5 event=start
+EF_PROFILE stage=v9_teichmueller_disk_5 event=end cpu=0.690 wall=0.690
+EF_PROFILE stage=v9_teichmueller_disk_6 event=start
+EF_PROFILE stage=v9_teichmueller_disk_6 event=end cpu=0.710 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_7 event=start
+EF_PROFILE stage=v9_teichmueller_disk_7 event=end cpu=0.710 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_8 event=start
+EF_PROFILE stage=v9_teichmueller_disk_8 event=end cpu=0.700 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_9 event=start
+EF_PROFILE stage=v9_teichmueller_disk_9 event=end cpu=0.710 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_10 event=start
+EF_PROFILE stage=v9_teichmueller_disk_10 event=end cpu=0.710 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_11 event=start
+EF_PROFILE stage=v9_teichmueller_disk_11 event=end cpu=0.700 wall=0.710
+EF_PROFILE stage=v9_teichmueller_disk_12 event=start
+EF_PROFILE stage=v9_teichmueller_disk_12 event=end cpu=0.680 wall=0.680
+EF_PROFILE stage=v9_teichmueller_disk_13 event=start
+EF_PROFILE stage=v9_teichmueller_disk_13 event=end cpu=0.690 wall=0.690
+EF_PROFILE stage=v9_teichmueller_disk_14 event=start
+EF_PROFILE stage=v9_teichmueller_disk_14 event=end cpu=0.720 wall=0.710
+EF_PROFILE stage=v9_teichmueller_representatives event=end cpu=9.830 wall=9.840
+EF_PROFILE stage=v9_base_teichmueller event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=start
+EF_PROFILE stage=v9_coordinate_inverse_retrieval event=end cpu=0.020 wall=0.020
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=start
+EF_PROFILE stage=v9_coordinate_basis_evaluation event=end cpu=0.230 wall=0.230
+EF_PROFILE stage=v9_base_teichmueller event=end cpu=0.910 wall=0.920
+V15_TRANSPORT_BASIS_CONTEXT available=true cpu=6.060
+ Restored multipart checkpoint ../work/checkpoints/g24_reuse_v1_padic300_transport_ambient_lean_complete.bin.
+EF_TIMING stage=transport_ambient_restore correspondence=0 cpu=0 p=13 N=40
+EF_TIMING stage=point_bookkeeping correspondence=0 cpu=20.600 p=13 N=40
+V7_PHASE end part=disk_computations label=points_and_disks cpu=1236.240 wall=395.950
+V7_PHASE begin part=frobenius_structures label=hecke_correspondences cpu=1236.240 wall=395.950
+C17_REUSE Hecke result restored with exact input identity prefix=../work/checkpoints/g24_reuse_v1
+EFR7_CORRESPONDENCE_SCALES [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ]
+EF_PROFILE stage=checkpoint_requested_correspondences event=start
+EF_PROFILE stage=checkpoint_requested_correspondences event=end cpu=4.960 wall=16.400
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_requested_correspondences.bin.
+CHECK_Z corr=1 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=2 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=3 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=4 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=5 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=6 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=7 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=8 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=9 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=10 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=11 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=12 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=13 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=14 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+CHECK_Z corr=15 b_Fil1=true c_cup=true d_antisym=true ZC_in_QA=true method=exact_shared_polynomials residual=38 checked=37
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_correspondences_v1.bin verified=true
+V15_CORRESPONDENCE_RANK rank=15 count=15 precision=37 rank_mod_p=15 exponents=[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ] in_earlier_span=[ false, false, false, false, false, false, false, false, false, false, false, false, false, false, false ] skip_dependent=false
+V7_PHASE begin part=height_calculations label=height_algebra_setup cpu=10368.430 wall=9587.180
+ALT3_INVERSE_CONFIG method=padic prime=13 finite_target=300
+ALT3_PADIC_CHECKPOINT stage=complete event=restored
+ALT2_HEIGHT_ALGEBRA enabled=true reason=certified finite p-adic
+EF_TIMING stage=height_algebra_setup correspondence=0 cpu=680.060 p=13 N=40
+V7_PHASE end part=height_calculations label=height_algebra_setup cpu=11048.490 wall=10268.920
+time for Hecke operator calculation:  676.280
+EF_TIMING stage=hecke_operator correspondence=0 cpu=676.280 p=13 N=40
+Time for nice correspondences:  0.000
+EF_TIMING stage=nice_correspondences correspondence=0 cpu=0.000 p=13 N=40
+V7_PHASE end part=frobenius_structures label=hecke_correspondences cpu=12153.290 wall=11376.420
+V7_PHASE begin part=hodge_structures label=equivariant_splitting cpu=12153.290 wall=11376.420
+PRECISION_AUDIT_SPLITTING mode=finite expected_kernel=27 exact_rank_fallback=false
+FINITE_SPLITTING_PASS input=37 bound=37 residual=37 required=1 rank=273 variables=300 scale=0 hmax=0 pivot_loss=0 kernel=27 expected_kernel=27
+SPLITTING_CERTIFIED_PRECISION 37
+Time for equivariant splitting:  69.260
+EF_TIMING stage=equivariant_splitting correspondence=0 cpu=69.260 p=13 N=40
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_hodge_hybrid_ambient_lean_prec40.bin.
+EF_TIMING stage=hodge_ambient_restore correspondence=0 cpu=0 p=13 N=40
+V7_PHASE end part=hodge_structures label=equivariant_splitting cpu=12339.040 wall=11562.630
+V7_PHASE begin part=height_calculations label=pairing_basis cpu=12339.040 wall=11562.630
+HEIGHT_PAIRING_BASIS genus=24 dimension=27 constraints=273 input_precision=37 usable_precision=37 equation_scale=0 smith=[ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37, 37 ]
+EF_TIMING stage=height_pairing_basis correspondence=0 cpu=39.420 p=13 N=40
+V7_PHASE begin part=frobenius_structures label=global_hecke_family_setup cpu=12378.460 wall=11602.160
+ALT2_ALGEBRA_REUSE source=height_algebra target=global_frobenius exact_inputs=true
+EF_TIMING stage=v8_global_hecke_family_setup correspondence=0 cpu=0.000 p=13 N=40
+EFR8_GLOBAL_ALGEBRA enabled=true minimum_structures=15 reason=certified
+V7_PHASE end part=frobenius_structures label=global_hecke_family_setup cpu=12378.460 wall=11602.160
+V15_Z_REDUCTION applied=false reason=algebra_certified cap=37 max_digits_before=[] max_digits_after=[]
+EF_PROFILE stage=checkpoint_used_correspondences event=start
+EF_PROFILE stage=checkpoint_used_correspondences event=end cpu=5.540 wall=16.950
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_used_correspondences.bin.
+ADAPTIVE_HEIGHT policy=all_points_then_whole_correspondence cap=15 points=6 dimension=27 minimum_precision=3 holdout_independence=mod_p
+V7_PHASE end part=height_calculations label=pairing_basis cpu=12387.860 wall=11622.970
+V7_PHASE begin part=hodge_structures label=hodge_1 cpu=12387.860 wall=11622.970
+ Computing Hodge filtration for correspondence 1.
+ Hodge method: hybrid.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_hodge_corr1.bin.
+ Restored validated Hodge correspondence 1 from the supplied checkpoint.
+EF_TIMING stage=hodge_correspondence_restore correspondence=1 cpu=0 p=13 N=40
+HODGE_LAMBDA method=hybrid_operator lambda=0 eta_bound=0 gamma_bound=0 normalization=0 degree=4 pole=-7 lattice_dimension=851 cpu=20.570
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_hodge_lambda_v1.bin verified=true
+QCI_CORRESPONDENCE_PRECISION correspondence=1 Ncorr=37 lambda=0 Nhodge=37 restored_exact_values=true
+Time for Hodge filtration for this correspondence:  122.870
+EF_TIMING stage=hodge_filtration correspondence=1 cpu=122.870 p=13 N=40
+V7_PHASE end part=hodge_structures label=hodge_1 cpu=12510.730 wall=11756.630
+V7_PHASE begin part=frobenius_structures label=mixed_extension_1 cpu=12510.730 wall=11756.630
+ Computing Frobenius structure for correspondence 1.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_frob_structure_corr1.bin.
+PRECISION_AUDIT_FROBENIUS construction=35 hodge=37 g1=2 g2_upper=1 minf_upper=129 certified=33
+PRECISION_AUDIT_FROBENIUS_REUSE raw_coefficients=true legacy_cap=33 certified_cap=33 full_image_rows_checked=48
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_frobenius_reuse_corr1.bin verified=true
+ Restored Frobenius structure for correspondence 1 from the supplied checkpoint.
+EF_TIMING stage=frobenius_structure_restore correspondence=1 cpu=0 p=13 N=40
+EF_PROFILE stage=checkpoint_frob_structure_corr1_audited_v1 event=start
+EF_PROFILE stage=checkpoint_frob_structure_corr1_audited_v1 event=end cpu=12.040 wall=32.490
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_frob_structure_corr1_audited_v1.bin.
+EFR7_G_EVALUATION hits=0 misses=14 cumulative=true
+EF_TIMING stage=frobenius_G_evaluation correspondence=1 cpu=604.340 p=13 N=40
+EF_TIMING stage=frobenius_base_transport correspondence=1 cpu=0.000 p=13 N=40
+EF_PROFILE stage=v8_equivariant_inverse_setup event=start
+EF_PROFILE stage=v8_equivariant_inverse_setup event=end cpu=0.580 wall=0.580
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1616.460 wall=1620.400
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=66.610 wall=66.770
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1608.430 wall=1612.360
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=66.410 wall=66.570
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1610.210 wall=1614.140
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=65.730 wall=65.890
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1604.170 wall=1608.090
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=65.700 wall=65.850
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1592.870 wall=1596.760
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=70.300 wall=70.480
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1616.120 wall=1620.060
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=65.820 wall=65.990
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.020 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1607.290 wall=1611.220
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=66.190 wall=66.360
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1610.010 wall=1613.940
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=65.740 wall=65.900
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1584.190 wall=1588.060
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=63.840 wall=63.990
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1544.210 wall=1547.990
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=61.770 wall=61.920
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1506.010 wall=1509.690
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.000 wall=60.140
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.000 wall=0.000
+EF_TIMING stage=frobenius_point_transport correspondence=1 cpu=18325.190 p=13 N=40
+EF_TIMING stage=frobenius_equiv_iso correspondence=1 cpu=0.890 p=13 N=40
+EF_TIMING stage=frobenius_point_compose correspondence=1 cpu=0.090 p=13 N=40
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1482.700 wall=1486.320
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=59.680 wall=59.820
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.610 wall=1.620
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1463.960 wall=1467.530
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.300 wall=60.440
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.640
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1467.760 wall=1471.340
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=59.870 wall=60.010
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.630
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1469.070 wall=1472.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=59.940 wall=60.090
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.630
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1473.450 wall=1477.050
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=59.920 wall=60.070
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1475.850 wall=1479.450
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.700 wall=60.840
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.630
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1474.230 wall=1477.830
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=61.000 wall=61.150
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.740 wall=1.730
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1476.890 wall=1480.490
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.680 wall=60.840
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.610 wall=1.610
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1478.030 wall=1481.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=61.800 wall=61.950
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.660 wall=1.670
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1461.650 wall=1465.220
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.040 wall=60.180
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.630
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1486.170 wall=1489.790
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.310 wall=60.460
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1483.150 wall=1486.760
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.200 wall=60.340
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1471.830 wall=1475.430
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.820 wall=60.960
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.640
+EF_PROFILE stage=alt2_height_algebra_family event=start
+ALT3_PADIC_LOCAL accepted=15 scalar_fallbacks=0 tensor_precision=300
+EF_PROFILE stage=alt2_height_algebra_family event=end cpu=1470.170 wall=1473.750
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=60.640 wall=60.790
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_TIMING stage=frobenius_transport_to_z correspondence=1 cpu=21630.320 p=13 N=40
+EF_TIMING stage=frobenius_transport_ambient correspondence=1 cpu=0 p=13 N=40
+EF_TIMING stage=frobenius_transport_validation correspondence=1 cpu=0 p=13 N=40
+Time for Frobenius:  41125.160
+EF_TIMING stage=frobenius correspondence=1 cpu=41125.160 p=13 N=40
+time for expansions:  2463.650
+EF_TIMING stage=gamma_expansions correspondence=1 cpu=2463.650 p=13 N=40
+V7_PHASE end part=frobenius_structures label=mixed_extension_1 cpu=56099.540 wall=55498.730
+V7_PHASE begin part=height_calculations label=heights_1 cpu=56099.540 wall=55498.730
+Ncurrent =  30
+ Using integral equivariant pairings; dimension=27 minimum_valuation=0 finite_precision_kernel=true.
+EF_PROFILE stage=v4_height_correspondence_1_disk_1 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_1 event=end cpu=10.140 wall=10.170
+EF_PROFILE stage=v4_height_correspondence_1_disk_2 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_2 event=end cpu=10.380 wall=10.400
+EF_PROFILE stage=v4_height_correspondence_1_disk_3 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_3 event=end cpu=9.970 wall=10.000
+EF_PROFILE stage=v4_height_correspondence_1_disk_4 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_4 event=end cpu=10.080 wall=10.110
+EF_PROFILE stage=v4_height_correspondence_1_disk_5 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_5 event=end cpu=9.990 wall=10.010
+EF_PROFILE stage=v4_height_correspondence_1_disk_6 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_6 event=end cpu=9.990 wall=10.020
+EF_PROFILE stage=v4_height_correspondence_1_disk_7 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_7 event=end cpu=9.970 wall=9.980
+EF_PROFILE stage=v4_height_correspondence_1_disk_8 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_8 event=end cpu=9.950 wall=9.980
+EF_PROFILE stage=v4_height_correspondence_1_disk_9 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_9 event=end cpu=9.960 wall=9.980
+EF_PROFILE stage=v4_height_correspondence_1_disk_10 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_10 event=end cpu=9.960 wall=9.990
+EF_PROFILE stage=v4_height_correspondence_1_disk_11 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_11 event=end cpu=9.930 wall=9.950
+EF_PROFILE stage=v4_height_correspondence_1_disk_12 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_12 event=end cpu=10.010 wall=10.040
+EF_PROFILE stage=v4_height_correspondence_1_disk_13 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_13 event=end cpu=10.000 wall=10.030
+EF_PROFILE stage=v4_height_correspondence_1_disk_14 event=start
+EF_PROFILE stage=v4_height_correspondence_1_disk_14 event=end cpu=10.010 wall=10.020
+EF_TIMING stage=height_point_transport correspondence=1 cpu=0.000 p=13 N=40
+EF_TIMING stage=height_transport_ambient correspondence=1 cpu=0.000 p=13 N=40
+EF_TIMING stage=height_transport_validation correspondence=1 cpu=0 p=13 N=40
+EF_TIMING stage=heights_and_local_series correspondence=1 cpu=146.770 p=13 N=40
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_local_result_v1_corr1.bin verified=true
+EF_PROFILE stage=checkpoint_height_rows event=start
+EF_PROFILE stage=checkpoint_height_rows event=end cpu=1.560 wall=1.570
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_height_rows.bin.
+ADAPTIVE_HEIGHT phase=fitting correspondence=1 rank=6 dimension=27 observations=6 minimum_precision=0 ready=false reason=rank
+EFR7_TRAINING_POINTS [
+[ 19/32, 7/24 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+]
+ Height fitting: certified rank 6 of 27, observations=6, after correspondence 1.
+V7_PHASE end part=height_calculations label=heights_1 cpu=56342.590 wall=55753.010
+V7_PHASE begin part=hodge_structures label=hodge_2 cpu=56342.590 wall=55753.010
+ Computing Hodge filtration for correspondence 2.
+ Hodge method: hybrid.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_hodge_corr2.bin.
+ Restored validated Hodge correspondence 2 from the supplied checkpoint.
+EF_TIMING stage=hodge_correspondence_restore correspondence=2 cpu=0 p=13 N=40
+QCI_CORRESPONDENCE_PRECISION correspondence=2 Ncorr=37 lambda=0 Nhodge=37 restored_exact_values=true
+Time for Hodge filtration for this correspondence:  15.800
+EF_TIMING stage=hodge_filtration correspondence=2 cpu=15.800 p=13 N=40
+V7_PHASE end part=hodge_structures label=hodge_2 cpu=56358.390 wall=55769.220
+V7_PHASE begin part=frobenius_structures label=mixed_extension_2 cpu=56358.390 wall=55769.220
+ Computing Frobenius structure for correspondence 2.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_frob_structure_corr2.bin.
+PRECISION_AUDIT_FROBENIUS construction=35 hodge=37 g1=2 g2_upper=1 minf_upper=129 certified=33
+PRECISION_AUDIT_FROBENIUS_REUSE raw_coefficients=true legacy_cap=33 certified_cap=33 full_image_rows_checked=48
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_frobenius_reuse_corr2.bin verified=true
+ Restored Frobenius structure for correspondence 2 from the supplied checkpoint.
+EF_TIMING stage=frobenius_structure_restore correspondence=2 cpu=0 p=13 N=40
+EF_PROFILE stage=checkpoint_frob_structure_corr2_audited_v1 event=start
+EF_PROFILE stage=checkpoint_frob_structure_corr2_audited_v1 event=end cpu=12.220 wall=32.570
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_frob_structure_corr2_audited_v1.bin.
+EFR7_G_EVALUATION hits=14 misses=14 cumulative=true
+EF_TIMING stage=frobenius_G_evaluation correspondence=2 cpu=337.740 p=13 N=40
+EF_TIMING stage=frobenius_base_transport correspondence=2 cpu=0.000 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.580 wall=81.800
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=80.800 wall=80.990
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.080 wall=81.280
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=80.630 wall=80.830
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.320 wall=81.520
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.460 wall=81.670
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.670 wall=81.880
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.940 wall=82.140
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.250 wall=82.450
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.240 wall=81.440
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.050 wall=82.240
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_TIMING stage=frobenius_point_transport correspondence=2 cpu=1058.740 p=13 N=40
+EF_TIMING stage=frobenius_equiv_iso correspondence=2 cpu=0.280 p=13 N=40
+EF_TIMING stage=frobenius_point_compose correspondence=2 cpu=0.060 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=80.520 wall=80.720
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.590 wall=1.600
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=83.130 wall=83.340
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.720 wall=1.720
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.270 wall=82.480
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.800 wall=83.010
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.540 wall=82.740
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.670 wall=1.670
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.340 wall=82.550
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.680 wall=1.680
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.640 wall=82.850
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.660 wall=1.660
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.240 wall=82.440
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.660
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.850 wall=82.050
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.530 wall=82.730
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.970 wall=82.170
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.460 wall=82.660
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.660 wall=1.660
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.060 wall=82.260
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.210 wall=82.410
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.700 wall=1.700
+EF_TIMING stage=frobenius_transport_to_z correspondence=2 cpu=1384.340 p=13 N=40
+EF_TIMING stage=frobenius_transport_ambient correspondence=2 cpu=0 p=13 N=40
+EF_TIMING stage=frobenius_transport_validation correspondence=2 cpu=0 p=13 N=40
+Time for Frobenius:  3264.550
+EF_TIMING stage=frobenius correspondence=2 cpu=3264.550 p=13 N=40
+time for expansions:  2487.540
+EF_TIMING stage=gamma_expansions correspondence=2 cpu=2487.540 p=13 N=40
+V7_PHASE end part=frobenius_structures label=mixed_extension_2 cpu=62110.480 wall=61582.860
+V7_PHASE begin part=height_calculations label=heights_2 cpu=62110.480 wall=61582.860
+Ncurrent =  30
+ Using integral equivariant pairings; dimension=27 minimum_valuation=0 finite_precision_kernel=true.
+EF_PROFILE stage=v4_height_correspondence_2_disk_1 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_1 event=end cpu=10.150 wall=10.180
+EF_PROFILE stage=v4_height_correspondence_2_disk_2 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_2 event=end cpu=10.450 wall=10.470
+EF_PROFILE stage=v4_height_correspondence_2_disk_3 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_3 event=end cpu=10.330 wall=10.360
+EF_PROFILE stage=v4_height_correspondence_2_disk_4 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_4 event=end cpu=10.340 wall=10.370
+EF_PROFILE stage=v4_height_correspondence_2_disk_5 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_5 event=end cpu=10.290 wall=10.300
+EF_PROFILE stage=v4_height_correspondence_2_disk_6 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_6 event=end cpu=10.300 wall=10.340
+EF_PROFILE stage=v4_height_correspondence_2_disk_7 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_7 event=end cpu=10.340 wall=10.360
+EF_PROFILE stage=v4_height_correspondence_2_disk_8 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_8 event=end cpu=10.350 wall=10.380
+EF_PROFILE stage=v4_height_correspondence_2_disk_9 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_9 event=end cpu=10.320 wall=10.330
+EF_PROFILE stage=v4_height_correspondence_2_disk_10 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_10 event=end cpu=10.450 wall=10.480
+EF_PROFILE stage=v4_height_correspondence_2_disk_11 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_11 event=end cpu=10.310 wall=10.340
+EF_PROFILE stage=v4_height_correspondence_2_disk_12 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_12 event=end cpu=10.280 wall=10.310
+EF_PROFILE stage=v4_height_correspondence_2_disk_13 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_13 event=end cpu=10.290 wall=10.310
+EF_PROFILE stage=v4_height_correspondence_2_disk_14 event=start
+EF_PROFILE stage=v4_height_correspondence_2_disk_14 event=end cpu=10.280 wall=10.310
+EF_TIMING stage=height_point_transport correspondence=2 cpu=0.000 p=13 N=40
+EF_TIMING stage=height_transport_ambient correspondence=2 cpu=0 p=13 N=40
+EF_TIMING stage=height_transport_validation correspondence=2 cpu=0 p=13 N=40
+EF_TIMING stage=heights_and_local_series correspondence=2 cpu=153.320 p=13 N=40
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_local_result_v1_corr2.bin verified=true
+EF_PROFILE stage=checkpoint_height_rows event=start
+EF_PROFILE stage=checkpoint_height_rows event=end cpu=2.050 wall=2.080
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_height_rows.bin.
+ADAPTIVE_HEIGHT phase=fitting correspondence=2 rank=12 dimension=27 observations=12 minimum_precision=0 ready=false reason=rank
+EFR7_TRAINING_POINTS [
+[ 19/32, 7/24 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+]
+ Height fitting: certified rank 12 of 27, observations=12, after correspondence 2.
+V7_PHASE end part=height_calculations label=heights_2 cpu=62367.700 wall=61851.570
+V7_PHASE begin part=hodge_structures label=hodge_3 cpu=62367.700 wall=61851.570
+ Computing Hodge filtration for correspondence 3.
+ Hodge method: hybrid.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_hodge_corr3.bin.
+ Restored validated Hodge correspondence 3 from the supplied checkpoint.
+EF_TIMING stage=hodge_correspondence_restore correspondence=3 cpu=0 p=13 N=40
+QCI_CORRESPONDENCE_PRECISION correspondence=3 Ncorr=37 lambda=0 Nhodge=37 restored_exact_values=true
+Time for Hodge filtration for this correspondence:  16.840
+EF_TIMING stage=hodge_filtration correspondence=3 cpu=16.840 p=13 N=40
+V7_PHASE end part=hodge_structures label=hodge_3 cpu=62384.540 wall=61868.840
+V7_PHASE begin part=frobenius_structures label=mixed_extension_3 cpu=62384.540 wall=61868.840
+ Computing Frobenius structure for correspondence 3.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_frob_structure_corr3.bin.
+PRECISION_AUDIT_FROBENIUS construction=35 hodge=37 g1=2 g2_upper=1 minf_upper=129 certified=33
+PRECISION_AUDIT_FROBENIUS_REUSE raw_coefficients=true legacy_cap=33 certified_cap=33 full_image_rows_checked=48
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_frobenius_reuse_corr3.bin verified=true
+ Restored Frobenius structure for correspondence 3 from the supplied checkpoint.
+EF_TIMING stage=frobenius_structure_restore correspondence=3 cpu=0 p=13 N=40
+EF_PROFILE stage=checkpoint_frob_structure_corr3_audited_v1 event=start
+EF_PROFILE stage=checkpoint_frob_structure_corr3_audited_v1 event=end cpu=13.000 wall=32.530
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_frob_structure_corr3_audited_v1.bin.
+EFR7_G_EVALUATION hits=28 misses=14 cumulative=true
+EF_TIMING stage=frobenius_G_evaluation correspondence=3 cpu=451.850 p=13 N=40
+EF_TIMING stage=frobenius_base_transport correspondence=3 cpu=0.000 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.210 wall=81.410
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.770 wall=81.970
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.380 wall=81.580
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.690 wall=81.880
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=81.690 wall=81.890
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.780 wall=82.990
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.450 wall=82.650
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.350 wall=82.560
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.540 wall=82.750
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.150 wall=82.350
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.220 wall=82.420
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.000
+EF_TIMING stage=frobenius_point_transport correspondence=3 cpu=1074.980 p=13 N=40
+EF_TIMING stage=frobenius_equiv_iso correspondence=3 cpu=0.240 p=13 N=40
+EF_TIMING stage=frobenius_point_compose correspondence=3 cpu=0.090 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=80.550 wall=80.750
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.560 wall=1.560
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.190 wall=82.390
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.660 wall=1.660
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.830 wall=83.030
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.740 wall=1.740
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=83.280 wall=83.480
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.480 wall=82.680
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=84.400 wall=84.600
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=84.430 wall=84.640
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.730 wall=1.740
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=86.450 wall=86.660
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.740 wall=1.750
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=86.790 wall=87.000
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.740 wall=1.730
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=82.860 wall=83.060
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.690 wall=1.690
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=83.440 wall=83.630
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=84.140 wall=84.350
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=83.570 wall=83.780
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.610
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=84.330 wall=84.540
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.720 wall=1.720
+EF_TIMING stage=frobenius_transport_to_z correspondence=3 cpu=1418.340 p=13 N=40
+EF_TIMING stage=frobenius_transport_ambient correspondence=3 cpu=0 p=13 N=40
+EF_TIMING stage=frobenius_transport_validation correspondence=3 cpu=0 p=13 N=40
+Time for Frobenius:  3480.550
+EF_TIMING stage=frobenius correspondence=3 cpu=3480.550 p=13 N=40
+time for expansions:  2513.910
+EF_TIMING stage=gamma_expansions correspondence=3 cpu=2513.910 p=13 N=40
+V7_PHASE end part=frobenius_structures label=mixed_extension_3 cpu=68379.000 wall=67924.620
+V7_PHASE begin part=height_calculations label=heights_3 cpu=68379.000 wall=67924.620
+Ncurrent =  30
+ Using integral equivariant pairings; dimension=27 minimum_valuation=0 finite_precision_kernel=true.
+EF_PROFILE stage=v4_height_correspondence_3_disk_1 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_1 event=end cpu=10.130 wall=10.160
+EF_PROFILE stage=v4_height_correspondence_3_disk_2 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_2 event=end cpu=10.490 wall=10.510
+EF_PROFILE stage=v4_height_correspondence_3_disk_3 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_3 event=end cpu=10.440 wall=10.460
+EF_PROFILE stage=v4_height_correspondence_3_disk_4 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_4 event=end cpu=10.370 wall=10.390
+EF_PROFILE stage=v4_height_correspondence_3_disk_5 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_5 event=end cpu=10.380 wall=10.400
+EF_PROFILE stage=v4_height_correspondence_3_disk_6 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_6 event=end cpu=10.490 wall=10.530
+EF_PROFILE stage=v4_height_correspondence_3_disk_7 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_7 event=end cpu=10.390 wall=10.400
+EF_PROFILE stage=v4_height_correspondence_3_disk_8 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_8 event=end cpu=10.760 wall=10.790
+EF_PROFILE stage=v4_height_correspondence_3_disk_9 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_9 event=end cpu=10.630 wall=10.670
+EF_PROFILE stage=v4_height_correspondence_3_disk_10 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_10 event=end cpu=10.410 wall=10.430
+EF_PROFILE stage=v4_height_correspondence_3_disk_11 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_11 event=end cpu=10.600 wall=10.620
+EF_PROFILE stage=v4_height_correspondence_3_disk_12 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_12 event=end cpu=10.340 wall=10.370
+EF_PROFILE stage=v4_height_correspondence_3_disk_13 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_13 event=end cpu=10.340 wall=10.360
+EF_PROFILE stage=v4_height_correspondence_3_disk_14 event=start
+EF_PROFILE stage=v4_height_correspondence_3_disk_14 event=end cpu=10.450 wall=10.480
+EF_TIMING stage=height_point_transport correspondence=3 cpu=0.000 p=13 N=40
+EF_TIMING stage=height_transport_ambient correspondence=3 cpu=0 p=13 N=40
+EF_TIMING stage=height_transport_validation correspondence=3 cpu=0 p=13 N=40
+EF_TIMING stage=heights_and_local_series correspondence=3 cpu=155.510 p=13 N=40
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_local_result_v1_corr3.bin verified=true
+EF_PROFILE stage=checkpoint_height_rows event=start
+EF_PROFILE stage=checkpoint_height_rows event=end cpu=2.030 wall=2.040
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_height_rows.bin.
+ADAPTIVE_HEIGHT phase=fitting correspondence=3 rank=18 dimension=27 observations=18 minimum_precision=0 ready=false reason=rank
+EFR7_TRAINING_POINTS [
+[ 19/32, 7/24 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+]
+ Height fitting: certified rank 18 of 27, observations=18, after correspondence 3.
+V7_PHASE end part=height_calculations label=heights_3 cpu=68641.280 wall=68197.870
+V7_PHASE begin part=hodge_structures label=hodge_4 cpu=68641.280 wall=68197.870
+ Computing Hodge filtration for correspondence 4.
+ Hodge method: hybrid.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_hodge_corr4.bin.
+ Restored validated Hodge correspondence 4 from the supplied checkpoint.
+EF_TIMING stage=hodge_correspondence_restore correspondence=4 cpu=0 p=13 N=40
+QCI_CORRESPONDENCE_PRECISION correspondence=4 Ncorr=37 lambda=0 Nhodge=37 restored_exact_values=true
+Time for Hodge filtration for this correspondence:  21.580
+EF_TIMING stage=hodge_filtration correspondence=4 cpu=21.580 p=13 N=40
+V7_PHASE end part=hodge_structures label=hodge_4 cpu=68662.870 wall=68219.950
+V7_PHASE begin part=frobenius_structures label=mixed_extension_4 cpu=68662.870 wall=68219.950
+ Computing Frobenius structure for correspondence 4.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_frob_structure_corr4.bin.
+PRECISION_AUDIT_FROBENIUS construction=35 hodge=37 g1=2 g2_upper=1 minf_upper=129 certified=33
+PRECISION_AUDIT_FROBENIUS_REUSE raw_coefficients=true legacy_cap=33 certified_cap=33 full_image_rows_checked=48
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_frobenius_reuse_corr4.bin verified=true
+ Restored Frobenius structure for correspondence 4 from the supplied checkpoint.
+EF_TIMING stage=frobenius_structure_restore correspondence=4 cpu=0 p=13 N=40
+EF_PROFILE stage=checkpoint_frob_structure_corr4_audited_v1 event=start
+EF_PROFILE stage=checkpoint_frob_structure_corr4_audited_v1 event=end cpu=11.630 wall=30.270
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_frob_structure_corr4_audited_v1.bin.
+EFR7_G_EVALUATION hits=42 misses=14 cumulative=true
+EF_TIMING stage=frobenius_G_evaluation correspondence=4 cpu=447.180 p=13 N=40
+EF_TIMING stage=frobenius_base_transport correspondence=4 cpu=0.000 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.160 wall=107.430
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=106.440 wall=106.690
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.330 wall=107.590
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.290 wall=109.550
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.530 wall=107.790
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.410 wall=107.660
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.610 wall=109.890
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.860 wall=109.130
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.550 wall=107.810
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.310 wall=108.580
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.600 wall=107.870
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_TIMING stage=frobenius_point_transport correspondence=4 cpu=1403.630 p=13 N=40
+EF_TIMING stage=frobenius_equiv_iso correspondence=4 cpu=0.270 p=13 N=40
+EF_TIMING stage=frobenius_point_compose correspondence=4 cpu=0.050 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=106.660 wall=106.920
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.560 wall=1.570
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=111.820 wall=112.090
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.310 wall=110.580
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.730 wall=1.730
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.480 wall=109.740
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.730 wall=1.720
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=111.970 wall=112.250
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.340 wall=108.600
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.000 wall=108.270
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.740 wall=109.000
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.530 wall=107.790
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.620
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.280 wall=108.540
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.910 wall=109.190
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.660 wall=1.660
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.140 wall=108.400
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.700 wall=1.710
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.740 wall=109.020
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.900 wall=108.170
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_TIMING stage=frobenius_transport_to_z correspondence=4 cpu=1823.150 p=13 N=40
+EF_TIMING stage=frobenius_transport_ambient correspondence=4 cpu=0 p=13 N=40
+EF_TIMING stage=frobenius_transport_validation correspondence=4 cpu=0 p=13 N=40
+Time for Frobenius:  4182.940
+EF_TIMING stage=frobenius correspondence=4 cpu=4182.940 p=13 N=40
+time for expansions:  2509.290
+EF_TIMING stage=gamma_expansions correspondence=4 cpu=2509.290 p=13 N=40
+V7_PHASE end part=frobenius_structures label=mixed_extension_4 cpu=75355.100 wall=74974.110
+V7_PHASE begin part=height_calculations label=heights_4 cpu=75355.100 wall=74974.110
+Ncurrent =  30
+ Using integral equivariant pairings; dimension=27 minimum_valuation=0 finite_precision_kernel=true.
+EF_PROFILE stage=v4_height_correspondence_4_disk_1 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_1 event=end cpu=10.680 wall=10.700
+EF_PROFILE stage=v4_height_correspondence_4_disk_2 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_2 event=end cpu=10.780 wall=10.810
+EF_PROFILE stage=v4_height_correspondence_4_disk_3 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_3 event=end cpu=10.780 wall=10.800
+EF_PROFILE stage=v4_height_correspondence_4_disk_4 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_4 event=end cpu=10.760 wall=10.790
+EF_PROFILE stage=v4_height_correspondence_4_disk_5 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_5 event=end cpu=10.700 wall=10.730
+EF_PROFILE stage=v4_height_correspondence_4_disk_6 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_6 event=end cpu=10.940 wall=10.970
+EF_PROFILE stage=v4_height_correspondence_4_disk_7 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_7 event=end cpu=10.760 wall=10.780
+EF_PROFILE stage=v4_height_correspondence_4_disk_8 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_8 event=end cpu=10.700 wall=10.730
+EF_PROFILE stage=v4_height_correspondence_4_disk_9 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_9 event=end cpu=10.740 wall=10.760
+EF_PROFILE stage=v4_height_correspondence_4_disk_10 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_10 event=end cpu=10.670 wall=10.700
+EF_PROFILE stage=v4_height_correspondence_4_disk_11 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_11 event=end cpu=10.700 wall=10.720
+EF_PROFILE stage=v4_height_correspondence_4_disk_12 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_12 event=end cpu=10.810 wall=10.840
+EF_PROFILE stage=v4_height_correspondence_4_disk_13 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_13 event=end cpu=10.700 wall=10.730
+EF_PROFILE stage=v4_height_correspondence_4_disk_14 event=start
+EF_PROFILE stage=v4_height_correspondence_4_disk_14 event=end cpu=10.660 wall=10.680
+EF_TIMING stage=height_point_transport correspondence=4 cpu=0.000 p=13 N=40
+EF_TIMING stage=height_transport_ambient correspondence=4 cpu=0 p=13 N=40
+EF_TIMING stage=height_transport_validation correspondence=4 cpu=0 p=13 N=40
+EF_TIMING stage=heights_and_local_series correspondence=4 cpu=162.050 p=13 N=40
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_local_result_v1_corr4.bin verified=true
+EF_PROFILE stage=checkpoint_height_rows event=start
+EF_PROFILE stage=checkpoint_height_rows event=end cpu=1.940 wall=1.970
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_height_rows.bin.
+ADAPTIVE_HEIGHT phase=fitting correspondence=4 rank=24 dimension=27 observations=24 minimum_precision=0 ready=false reason=rank
+EFR7_TRAINING_POINTS [
+[ 19/32, 7/24 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+]
+ Height fitting: certified rank 24 of 27, observations=24, after correspondence 4.
+V7_PHASE end part=height_calculations label=heights_4 cpu=75626.220 wall=75256.910
+V7_PHASE begin part=hodge_structures label=hodge_5 cpu=75626.220 wall=75256.910
+ Computing Hodge filtration for correspondence 5.
+ Hodge method: hybrid.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_hodge_corr5.bin.
+ Restored validated Hodge correspondence 5 from the supplied checkpoint.
+EF_TIMING stage=hodge_correspondence_restore correspondence=5 cpu=0 p=13 N=40
+QCI_CORRESPONDENCE_PRECISION correspondence=5 Ncorr=37 lambda=0 Nhodge=37 restored_exact_values=true
+Time for Hodge filtration for this correspondence:  21.480
+EF_TIMING stage=hodge_filtration correspondence=5 cpu=21.480 p=13 N=40
+V7_PHASE end part=hodge_structures label=hodge_5 cpu=75647.700 wall=75278.900
+V7_PHASE begin part=frobenius_structures label=mixed_extension_5 cpu=75647.700 wall=75278.900
+ Computing Frobenius structure for correspondence 5.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_frob_structure_corr5.bin.
+PRECISION_AUDIT_FROBENIUS construction=35 hodge=37 g1=2 g2_upper=1 minf_upper=129 certified=33
+PRECISION_AUDIT_FROBENIUS_REUSE raw_coefficients=true legacy_cap=33 certified_cap=33 full_image_rows_checked=48
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_frobenius_reuse_corr5.bin verified=true
+ Restored Frobenius structure for correspondence 5 from the supplied checkpoint.
+EF_TIMING stage=frobenius_structure_restore correspondence=5 cpu=0 p=13 N=40
+EF_PROFILE stage=checkpoint_frob_structure_corr5_audited_v1 event=start
+EF_PROFILE stage=checkpoint_frob_structure_corr5_audited_v1 event=end cpu=12.820 wall=31.690
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_frob_structure_corr5_audited_v1.bin.
+EFR7_G_EVALUATION hits=56 misses=14 cumulative=true
+EF_TIMING stage=frobenius_G_evaluation correspondence=5 cpu=612.140 p=13 N=40
+EF_TIMING stage=frobenius_base_transport correspondence=5 cpu=0.000 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.970 wall=109.230
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=112.270 wall=112.530
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.390 wall=110.660
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.030 wall=0.030
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.270 wall=109.530
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.080 wall=108.340
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.020
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.490 wall=107.750
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.740 wall=110.010
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.020
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.210 wall=110.480
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.520 wall=109.800
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=111.260 wall=111.530
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=111.970 wall=112.230
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_TIMING stage=frobenius_point_transport correspondence=5 cpu=1437.710 p=13 N=40
+EF_TIMING stage=frobenius_equiv_iso correspondence=5 cpu=0.280 p=13 N=40
+EF_TIMING stage=frobenius_point_compose correspondence=5 cpu=0.080 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=107.280 wall=107.550
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.590 wall=1.580
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.110 wall=110.390
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.090 wall=109.360
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.610 wall=109.880
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.650 wall=1.660
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.840 wall=109.100
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.620 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.490 wall=109.770
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.720 wall=1.720
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.020 wall=110.280
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.090 wall=110.350
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.930 wall=109.200
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.320 wall=110.590
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.750 wall=1.760
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.820 wall=109.090
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=110.410 wall=110.690
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.660 wall=1.660
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=108.640 wall=108.910
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=109.190 wall=109.470
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.700 wall=1.690
+EF_TIMING stage=frobenius_transport_to_z correspondence=5 cpu=1843.540 p=13 N=40
+EF_TIMING stage=frobenius_transport_ambient correspondence=5 cpu=0 p=13 N=40
+EF_TIMING stage=frobenius_transport_validation correspondence=5 cpu=0 p=13 N=40
+Time for Frobenius:  4405.190
+EF_TIMING stage=frobenius correspondence=5 cpu=4405.190 p=13 N=40
+time for expansions:  2489.730
+EF_TIMING stage=gamma_expansions correspondence=5 cpu=2489.730 p=13 N=40
+V7_PHASE end part=frobenius_structures label=mixed_extension_5 cpu=82542.620 wall=82236.950
+V7_PHASE begin part=height_calculations label=heights_5 cpu=82542.620 wall=82236.950
+Ncurrent =  30
+ Using integral equivariant pairings; dimension=27 minimum_valuation=0 finite_precision_kernel=true.
+EF_PROFILE stage=v4_height_correspondence_5_disk_1 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_1 event=end cpu=10.510 wall=10.540
+EF_PROFILE stage=v4_height_correspondence_5_disk_2 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_2 event=end cpu=10.830 wall=10.860
+EF_PROFILE stage=v4_height_correspondence_5_disk_3 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_3 event=end cpu=10.990 wall=11.010
+EF_PROFILE stage=v4_height_correspondence_5_disk_4 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_4 event=end cpu=10.720 wall=10.750
+EF_PROFILE stage=v4_height_correspondence_5_disk_5 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_5 event=end cpu=10.750 wall=10.760
+EF_PROFILE stage=v4_height_correspondence_5_disk_6 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_6 event=end cpu=10.750 wall=10.790
+EF_PROFILE stage=v4_height_correspondence_5_disk_7 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_7 event=end cpu=10.760 wall=10.790
+EF_PROFILE stage=v4_height_correspondence_5_disk_8 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_8 event=end cpu=10.720 wall=10.750
+EF_PROFILE stage=v4_height_correspondence_5_disk_9 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_9 event=end cpu=10.720 wall=10.740
+EF_PROFILE stage=v4_height_correspondence_5_disk_10 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_10 event=end cpu=10.740 wall=10.770
+EF_PROFILE stage=v4_height_correspondence_5_disk_11 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_11 event=end cpu=10.630 wall=10.650
+EF_PROFILE stage=v4_height_correspondence_5_disk_12 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_12 event=end cpu=10.610 wall=10.630
+EF_PROFILE stage=v4_height_correspondence_5_disk_13 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_13 event=end cpu=10.640 wall=10.670
+EF_PROFILE stage=v4_height_correspondence_5_disk_14 event=start
+EF_PROFILE stage=v4_height_correspondence_5_disk_14 event=end cpu=10.730 wall=10.760
+EF_TIMING stage=height_point_transport correspondence=5 cpu=0.000 p=13 N=40
+EF_TIMING stage=height_transport_ambient correspondence=5 cpu=0 p=13 N=40
+EF_TIMING stage=height_transport_validation correspondence=5 cpu=0 p=13 N=40
+EF_TIMING stage=heights_and_local_series correspondence=5 cpu=161.620 p=13 N=40
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_local_result_v1_corr5.bin verified=true
+EF_PROFILE stage=checkpoint_height_rows event=start
+EF_PROFILE stage=checkpoint_height_rows event=end cpu=2.200 wall=2.220
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_height_rows.bin.
+ADAPTIVE_HEIGHT phase=fitting correspondence=5 rank=27 dimension=27 observations=30 minimum_precision=26 ready=true reason=precision
+ADAPTIVE_HEIGHT phase=frozen correspondence=5 rank=27 dimension=27 training_correspondences=5 next_holdout=6 minimum_precision=26
+EFR7_TRAINING_POINTS [
+[ 19/32, 7/24 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+]
+ Height fitting: certified rank 27 of 27, observations=30, after correspondence 5.
+V7_PHASE end part=height_calculations label=heights_5 cpu=82812.660 wall=82519.150
+V7_PHASE begin part=hodge_structures label=hodge_6 cpu=82812.660 wall=82519.150
+ Computing Hodge filtration for correspondence 6.
+ Hodge method: hybrid.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_hodge_corr6.bin.
+ Restored validated Hodge correspondence 6 from the supplied checkpoint.
+EF_TIMING stage=hodge_correspondence_restore correspondence=6 cpu=0 p=13 N=40
+QCI_CORRESPONDENCE_PRECISION correspondence=6 Ncorr=37 lambda=0 Nhodge=37 restored_exact_values=true
+Time for Hodge filtration for this correspondence:  28.420
+EF_TIMING stage=hodge_filtration correspondence=6 cpu=28.420 p=13 N=40
+V7_PHASE end part=hodge_structures label=hodge_6 cpu=82841.080 wall=82548.190
+V7_PHASE begin part=frobenius_structures label=mixed_extension_6 cpu=82841.080 wall=82548.190
+ Computing Frobenius structure for correspondence 6.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_frob_structure_corr6.bin.
+PRECISION_AUDIT_FROBENIUS construction=35 hodge=37 g1=2 g2_upper=1 minf_upper=129 certified=33
+PRECISION_AUDIT_FROBENIUS_REUSE raw_coefficients=true legacy_cap=33 certified_cap=33 full_image_rows_checked=48
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_precision_frobenius_reuse_corr6.bin verified=true
+ Restored Frobenius structure for correspondence 6 from the supplied checkpoint.
+EF_TIMING stage=frobenius_structure_restore correspondence=6 cpu=0 p=13 N=40
+EF_PROFILE stage=checkpoint_frob_structure_corr6_audited_v1 event=start
+EF_PROFILE stage=checkpoint_frob_structure_corr6_audited_v1 event=end cpu=12.390 wall=32.620
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_frob_structure_corr6_audited_v1.bin.
+EFR7_G_EVALUATION hits=70 misses=14 cumulative=true
+EF_TIMING stage=frobenius_G_evaluation correspondence=6 cpu=598.890 p=13 N=40
+EF_TIMING stage=frobenius_base_transport correspondence=6 cpu=0.000 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=119.400 wall=119.690
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=122.900 wall=123.200
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=119.840 wall=120.140
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.020 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=120.110 wall=120.390
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=119.510 wall=119.800
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.020
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=119.680 wall=119.970
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=122.110 wall=122.410
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.020
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=126.540 wall=126.860
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.530 wall=123.830
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.020 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=124.560 wall=124.860
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.080 wall=123.370
+EF_PROFILE stage=v4_transport_precision_bound event=start
+EF_PROFILE stage=v4_transport_precision_bound event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=start
+EF_PROFILE stage=v4_transport_integrate_evaluate_assemble event=end cpu=0.010 wall=0.000
+EF_TIMING stage=frobenius_point_transport correspondence=6 cpu=1636.190 p=13 N=40
+EF_TIMING stage=frobenius_equiv_iso correspondence=6 cpu=0.250 p=13 N=40
+EF_TIMING stage=frobenius_point_compose correspondence=6 cpu=0.050 p=13 N=40
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=119.860 wall=120.150
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.600 wall=1.600
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=124.010 wall=124.310
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.610 wall=1.610
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=124.480 wall=124.790
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=124.080 wall=124.380
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.730 wall=1.730
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.440 wall=123.740
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=124.470 wall=124.770
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.920 wall=124.230
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.790 wall=124.090
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.850 wall=124.140
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.650 wall=123.960
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.390 wall=123.680
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.630 wall=1.640
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.380 wall=123.680
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.700 wall=1.700
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=124.000 wall=124.310
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.630
+EF_PROFILE stage=v4_transport_contraction event=start
+EF_PROFILE stage=v4_transport_contraction event=end cpu=123.370 wall=123.670
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=start
+EF_PROFILE stage=v4_transport_integrate_assemble_series event=end cpu=1.640 wall=1.650
+EF_TIMING stage=frobenius_transport_to_z correspondence=6 cpu=2131.030 p=13 N=40
+EF_TIMING stage=frobenius_transport_ambient correspondence=6 cpu=0 p=13 N=40
+EF_TIMING stage=frobenius_transport_validation correspondence=6 cpu=0 p=13 N=40
+Time for Frobenius:  4902.260
+EF_TIMING stage=frobenius correspondence=6 cpu=4902.260 p=13 N=40
+time for expansions:  2468.220
+EF_TIMING stage=gamma_expansions correspondence=6 cpu=2468.220 p=13 N=40
+V7_PHASE end part=frobenius_structures label=mixed_extension_6 cpu=90211.560 wall=89985.010
+V7_PHASE begin part=height_calculations label=heights_6 cpu=90211.560 wall=89985.010
+Ncurrent =  30
+ Using integral equivariant pairings; dimension=27 minimum_valuation=0 finite_precision_kernel=true.
+EF_PROFILE stage=v4_height_correspondence_6_disk_1 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_1 event=end cpu=10.800 wall=10.830
+EF_PROFILE stage=v4_height_correspondence_6_disk_2 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_2 event=end cpu=11.000 wall=11.030
+EF_PROFILE stage=v4_height_correspondence_6_disk_3 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_3 event=end cpu=11.140 wall=11.160
+EF_PROFILE stage=v4_height_correspondence_6_disk_4 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_4 event=end cpu=11.070 wall=11.100
+EF_PROFILE stage=v4_height_correspondence_6_disk_5 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_5 event=end cpu=11.150 wall=11.170
+EF_PROFILE stage=v4_height_correspondence_6_disk_6 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_6 event=end cpu=11.200 wall=11.230
+EF_PROFILE stage=v4_height_correspondence_6_disk_7 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_7 event=end cpu=11.350 wall=11.390
+EF_PROFILE stage=v4_height_correspondence_6_disk_8 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_8 event=end cpu=11.800 wall=11.820
+EF_PROFILE stage=v4_height_correspondence_6_disk_9 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_9 event=end cpu=11.160 wall=11.180
+EF_PROFILE stage=v4_height_correspondence_6_disk_10 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_10 event=end cpu=11.150 wall=11.170
+EF_PROFILE stage=v4_height_correspondence_6_disk_11 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_11 event=end cpu=11.080 wall=11.110
+EF_PROFILE stage=v4_height_correspondence_6_disk_12 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_12 event=end cpu=11.080 wall=11.110
+EF_PROFILE stage=v4_height_correspondence_6_disk_13 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_13 event=end cpu=11.080 wall=11.110
+EF_PROFILE stage=v4_height_correspondence_6_disk_14 event=start
+EF_PROFILE stage=v4_height_correspondence_6_disk_14 event=end cpu=11.090 wall=11.110
+EF_TIMING stage=height_point_transport correspondence=6 cpu=0.000 p=13 N=40
+EF_TIMING stage=height_transport_ambient correspondence=6 cpu=0 p=13 N=40
+EF_TIMING stage=height_transport_validation correspondence=6 cpu=0 p=13 N=40
+EF_TIMING stage=heights_and_local_series correspondence=6 cpu=170.530 p=13 N=40
+ALT2_ALGEBRA_CHECKPOINT committed=../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_local_result_v1_corr6.bin verified=true
+EF_PROFILE stage=checkpoint_height_rows event=start
+EF_PROFILE stage=checkpoint_height_rows event=end cpu=2.030 wall=2.030
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_height_rows.bin.
+ADAPTIVE_HEIGHT phase=holdout_passed correspondence=6 rank=27 dimension=27 training_correspondences=5 holdout_correspondence=6 heldout_observations=6 minimum_precision=26 refitted=false independent_correspondence=true independent_mod_p=true
+EFR7_TRAINING_POINTS [
+[ 19/32, 7/24 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+]
+ Height fitting: certified rank 27 of 27, observations=36, after correspondence 6.
+C17_REUSE construction_caches_released=true
+EFR7_FITTING_SUMMARY points=6 reserved_points=0 rank=27 correspondences=6
+EF_PROFILE stage=checkpoint_height_point_partition event=start
+EF_PROFILE stage=checkpoint_height_point_partition event=end cpu=1.940 wall=1.950
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_height_point_partition.bin.
+HEIGHT_WHOLE_POINT_HOLDOUTS []
+HEIGHT_PAIRING_CHECK row=1 corr=1 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=2 corr=1 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=3 corr=1 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=4 corr=1 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=5 corr=1 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=6 corr=1 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=7 corr=2 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=8 corr=2 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=9 corr=2 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=10 corr=2 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=11 corr=2 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=12 corr=2 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=13 corr=3 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=14 corr=3 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=15 corr=3 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=16 corr=3 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=17 corr=3 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=18 corr=3 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=19 corr=4 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=20 corr=4 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=21 corr=4 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=22 corr=4 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=23 corr=4 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=24 corr=4 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=25 corr=5 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=26 corr=5 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=27 corr=5 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=28 corr=5 fitted=true precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=29 corr=5 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=30 corr=5 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=31 corr=6 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=32 corr=6 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=33 corr=6 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=34 corr=6 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=35 corr=6 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_CHECK row=36 corr=6 fitted=false precision=28 residual_valuation=28 status=AGREES_AT_WORKING_PRECISION
+HEIGHT_PAIRING_FIT_PASS dimension=27 equations=36 heldout=9 minimum_check_precision=28
+EF_PROFILE stage=checkpoint_adaptive_height_decision event=start
+EF_PROFILE stage=checkpoint_adaptive_height_decision event=end cpu=2.320 wall=2.340
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_adaptive_height_decision.bin.
+ADAPTIVE_HEIGHT phase=certified training_correspondences=5 holdout_correspondence=6 effective_root_count=6 requested_cap=15 rank=27 dimension=27 minimum_precision=26
+ADAPTIVE_HEIGHT validation=whole_correspondence all_points_used_for_training=true heldout_values_used_for_refit=false
+EF_TIMING stage=height_coefficients correspondence=0 cpu=4.380 p=13 N=40
+V7_PHASE end part=height_calculations label=heights_6 cpu=90506.540 wall=90291.270
+V7_PHASE begin part=disk_computations label=qc_roots_1 cpu=90506.540 wall=90291.270
+EF_TIMING stage=qc_function_series correspondence=1 cpu=0.100 p=13 N=40
+VALF_CONSTANT corr=1 old=-4 new=-3 (c1=-1 c2=0 c3=-2 vQ=-2 vQbeta=-2)
+ The quadratic Chabauty function for correspondence 1 is correct to precision 13^26.
+EF_PROFILE stage=v4_roots_correspondence_1_disk_1 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=173.740 wall=174.160
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_1 event=end cpu=173.810 wall=174.230
+EF_PROFILE stage=v4_roots_correspondence_1_disk_2 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=176.470 wall=176.910
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_2 event=end cpu=176.510 wall=176.950
+EF_PROFILE stage=v4_roots_correspondence_1_disk_3 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=175.790 wall=176.220
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_3 event=end cpu=175.830 wall=176.260
+EF_PROFILE stage=v4_roots_correspondence_1_disk_4 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=177.270 wall=177.710
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_4 event=end cpu=177.310 wall=177.750
+EF_PROFILE stage=v4_roots_correspondence_1_disk_5 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=176.530 wall=176.960
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_5 event=end cpu=176.540 wall=176.960
+EF_PROFILE stage=v4_roots_correspondence_1_disk_6 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=177.000 wall=177.430
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_6 event=end cpu=177.000 wall=177.430
+EF_PROFILE stage=v4_roots_correspondence_1_disk_7 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=176.470 wall=176.910
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_7 event=end cpu=176.510 wall=176.950
+EF_PROFILE stage=v4_roots_correspondence_1_disk_8 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=176.770 wall=177.200
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_8 event=end cpu=176.810 wall=177.240
+EF_PROFILE stage=v4_roots_correspondence_1_disk_9 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=176.520 wall=176.950
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_1_disk_9 event=end cpu=176.570 wall=177.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_10 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=176.400 wall=176.830
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_10 event=end cpu=176.430 wall=176.860
+EF_PROFILE stage=v4_roots_correspondence_1_disk_11 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=176.200 wall=176.630
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_11 event=end cpu=176.210 wall=176.640
+EF_PROFILE stage=v4_roots_correspondence_1_disk_12 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=175.600 wall=176.030
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_12 event=end cpu=175.640 wall=176.060
+EF_PROFILE stage=v4_roots_correspondence_1_disk_13 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=177.300 wall=177.740
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_1_disk_13 event=end cpu=177.340 wall=177.780
+EF_PROFILE stage=v4_roots_correspondence_1_disk_14 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=177.290 wall=177.710
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_1_disk_14 event=end cpu=177.320 wall=177.750
+EF_TIMING stage=root_finding correspondence=1 cpu=2469.830 p=13 N=40
+V7_PHASE end part=disk_computations label=qc_roots_1 cpu=92976.810 wall=92767.580
+V7_PHASE begin part=disk_computations label=qc_roots_2 cpu=92976.810 wall=92767.580
+EF_TIMING stage=qc_function_series correspondence=2 cpu=0.090 p=13 N=40
+VALF_CONSTANT corr=2 old=-4 new=-3 (c1=-1 c2=0 c3=-2 vQ=-2 vQbeta=-2)
+ The quadratic Chabauty function for correspondence 2 is correct to precision 13^26.
+EF_PROFILE stage=v4_roots_correspondence_2_disk_1 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_1 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_2_disk_2 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_2 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_2_disk_3 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_3 event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_2_disk_4 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_2_disk_4 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_2_disk_5 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_5 event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_6 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_6 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_2_disk_7 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_7 event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_2_disk_8 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_8 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_2_disk_9 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_9 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_2_disk_10 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_10 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_2_disk_11 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_11 event=end cpu=0.050 wall=0.050
+EF_PROFILE stage=v4_roots_correspondence_2_disk_12 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_12 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_2_disk_13 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_13 event=end cpu=0.030 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_2_disk_14 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_2_disk_14 event=end cpu=0.040 wall=0.040
+EF_TIMING stage=root_finding correspondence=2 cpu=0.450 p=13 N=40
+V7_PHASE end part=disk_computations label=qc_roots_2 cpu=92977.760 wall=92768.530
+V7_PHASE begin part=disk_computations label=qc_roots_3 cpu=92977.760 wall=92768.530
+EF_TIMING stage=qc_function_series correspondence=3 cpu=0.090 p=13 N=40
+VALF_CONSTANT corr=3 old=-4 new=-3 (c1=-1 c2=0 c3=-2 vQ=-2 vQbeta=-2)
+ The quadratic Chabauty function for correspondence 3 is correct to precision 13^26.
+EF_PROFILE stage=v4_roots_correspondence_3_disk_1 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_1 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_3_disk_2 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_2 event=end cpu=0.050 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_3_disk_3 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_3 event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_4 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_4 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_3_disk_5 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_5 event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_3_disk_6 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_6 event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_7 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_7 event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_3_disk_8 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_8 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_3_disk_9 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_9 event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_3_disk_10 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_10 event=end cpu=0.030 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_3_disk_11 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_11 event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_3_disk_12 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_12 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_3_disk_13 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_13 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_3_disk_14 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_3_disk_14 event=end cpu=0.030 wall=0.040
+EF_TIMING stage=root_finding correspondence=3 cpu=0.320 p=13 N=40
+V7_PHASE end part=disk_computations label=qc_roots_3 cpu=92978.610 wall=92769.390
+V7_PHASE begin part=disk_computations label=qc_roots_4 cpu=92978.610 wall=92769.390
+EF_TIMING stage=qc_function_series correspondence=4 cpu=0.100 p=13 N=40
+VALF_CONSTANT corr=4 old=-4 new=-3 (c1=-1 c2=0 c3=-2 vQ=-2 vQbeta=-2)
+ The quadratic Chabauty function for correspondence 4 is correct to precision 13^26.
+EF_PROFILE stage=v4_roots_correspondence_4_disk_1 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_1 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_2 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_2 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_3 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_3 event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_4 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_4 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_5 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_5 event=end cpu=0.010 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_4_disk_6 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_6 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_7 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_7 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_8 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_4_disk_8 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_9 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_4_disk_9 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_10 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_10 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_4_disk_11 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_11 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_12 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_12 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_4_disk_13 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_13 event=end cpu=0.030 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_4_disk_14 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_4_disk_14 event=end cpu=0.040 wall=0.040
+EF_TIMING stage=root_finding correspondence=4 cpu=0.470 p=13 N=40
+V7_PHASE end part=disk_computations label=qc_roots_4 cpu=92979.690 wall=92770.470
+V7_PHASE begin part=disk_computations label=qc_roots_5 cpu=92979.690 wall=92770.470
+EF_TIMING stage=qc_function_series correspondence=5 cpu=0.090 p=13 N=40
+VALF_CONSTANT corr=5 old=-4 new=-3 (c1=-1 c2=0 c3=-2 vQ=-2 vQbeta=-2)
+ The quadratic Chabauty function for correspondence 5 is correct to precision 13^26.
+EF_PROFILE stage=v4_roots_correspondence_5_disk_1 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_1 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_5_disk_2 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_2 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_5_disk_3 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_5_disk_3 event=end cpu=0.040 wall=0.050
+EF_PROFILE stage=v4_roots_correspondence_5_disk_4 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_4 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_5_disk_5 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_5 event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_5_disk_6 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_6 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_5_disk_7 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_7 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_5_disk_8 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_8 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_5_disk_9 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_9 event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_5_disk_10 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_5_disk_10 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_5_disk_11 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_11 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_5_disk_12 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_12 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_5_disk_13 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_13 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_5_disk_14 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_5_disk_14 event=end cpu=0.040 wall=0.040
+EF_TIMING stage=root_finding correspondence=5 cpu=0.470 p=13 N=40
+V7_PHASE end part=disk_computations label=qc_roots_5 cpu=92980.770 wall=92771.560
+V7_PHASE begin part=disk_computations label=qc_roots_6 cpu=92980.770 wall=92771.560
+EF_TIMING stage=qc_function_series correspondence=6 cpu=0.100 p=13 N=40
+VALF_CONSTANT corr=6 old=-4 new=-3 (c1=-1 c2=0 c3=-2 vQ=-2 vQbeta=-2)
+ The quadratic Chabauty function for correspondence 6 is correct to precision 13^26.
+EF_PROFILE stage=v4_roots_correspondence_6_disk_1 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_1 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_6_disk_2 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_2 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_6_disk_3 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_3 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_6_disk_4 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.010 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_4 event=end cpu=0.030 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_6_disk_5 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_5 event=end cpu=0.050 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_6_disk_6 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_6 event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_6_disk_7 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_7 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_6_disk_8 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_8 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_6_disk_9 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_9 event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_6_disk_10 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_10 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_6_disk_11 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_11 event=end cpu=0.000 wall=0.010
+EF_PROFILE stage=v4_roots_correspondence_6_disk_12 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_12 event=end cpu=0.040 wall=0.040
+EF_PROFILE stage=v4_roots_correspondence_6_disk_13 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_13 event=end cpu=0.040 wall=0.030
+EF_PROFILE stage=v4_roots_correspondence_6_disk_14 event=start
+EF_PROFILE stage=v4_roots_coordinates event=start
+EF_PROFILE stage=v4_roots_coordinates event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_isolate event=start
+EF_PROFILE stage=v4_roots_isolate event=end cpu=0.000 wall=0.000
+EF_PROFILE stage=v4_roots_correspondence_6_disk_14 event=end cpu=0.030 wall=0.040
+EF_TIMING stage=root_finding correspondence=6 cpu=0.430 p=13 N=40
+ All isolated roots of the quadratic Chabauty function(s) are correct to precision at least 13^25.
+ Serialized indexed QC zeroes to ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_qc_zeroes.bin.
+ Wrote readable indexed QC zeroes to ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_qc_zeroes.txt.
+V7_PHASE end part=disk_computations label=qc_roots_6 cpu=92981.960 wall=92772.830
+V7_PHASE begin part=proof_assembly label=solution_recovery cpu=92981.960 wall=92772.830
+
+ The common roots of the quadratic Chabauty function(s) in this affine patch are 
+ [
+[ O(13^26), O(13^26) ],
+[ -26209522912362461902399890284 + O(13^26), 1 + O(13^26) ],
+[ -30577776731089538886133205335 + O(13^26), -397511097504164005519731669372 + O(13^27) ],
+[ -45866665096634308329199808004 + O(13^26), -45866665096634308329199808004 + O(13^26) ],
+[ 1 + O(13^26), -22933332548317154164599904002 + O(13^26) ],
+[ 1 + O(13^26), -30577776731089538886133205336 + O(13^26) ],
+[ 14333332842698221352874940002 + O(13^26), -26755554639703346525366554669 + O(13^26) ]
+] 
+
+EF_TIMING stage=solution_recovery correspondence=0 cpu=0.010 p=13 N=40
+EF_TIMING stage=total correspondence=0 cpu=92133.420 p=13 N=40
+V7_PHASE end part=proof_assembly label=solution_recovery cpu=92981.970 wall=92772.840
+V7_PHASE end part=proof_assembly label=QCModAffine cpu=92981.970 wall=92772.840
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_adaptive_height_decision.bin.
+C17_ADAPTIVE_CERTIFICATE verified=true training_correspondences=5 holdout_correspondence=6 used_correspondences=6 rank=27 minimum_precision=26
+EF_PROFILE stage=checkpoint_patch_result event=start
+EF_PROFILE stage=checkpoint_patch_result event=end cpu=1.920 wall=1.910
+ Wrote checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_patch_result.bin.
+ Restored checkpoint ../work/checkpoints/g24_reuse_v1_padic300_adaptive_precision_v1_patch_result.bin.
+G24_QC_RESULT patch=C17m3m4 success=true good_rational_points=[
+[ 19/32, 7/24 ],
+[ 0, 0 ],
+[ 4/3, 1/3 ],
+[ 1, 1/4 ],
+[ 1, 1/3 ],
+[ 1/2, 1/2 ],
+[ 30/7, 1 ]
+] remaining_candidates=0 covered_good_disks=14
+G24_QC_DONE patch=C17m3m4 p=13 N=40 total_cpu=92989.590 total_wall=93734.140 good_disks=14

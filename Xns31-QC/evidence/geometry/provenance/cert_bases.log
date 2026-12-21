@@ -1,0 +1,9 @@
+(1) degree bounds at infinity: PASS
+(2) commutative associative unital Q[x]-algebra of rank 16: PASS
+(3) charpoly(Y) = L^15 f(x, Y/L): PASS
+(4) disc(trace form) = c * B_86, squarefree: PASS  (finite order maximal)
+(5) unramified at infinity, genus = (86 - 32 + 2)/2 = 28: PASS
+(6) tables and Y integral at 13; disc mod 13 squarefree of degree 86: PASS  (orders maximal mod 13, infinity unramified mod 13, all branching tame and simple mod 13)
+(7) fibre x = infinity over Q: closed points of degrees [ 3, 13 ]
+(7) fibre x = infinity over F_13: closed points of degrees [ 3, 5, 8 ]
+CERT_BASES_DONE cpu 128.980

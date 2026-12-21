@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quadratic Chabauty · Run</title><link rel="stylesheet" href="/assets/katex/katex.min.css"><link rel="stylesheet" href="/assets/ui.css"><script src="/assets/katex/katex.min.js"></script><script src="/assets/math.js"></script></head><body><main>
+<aside id="controlAlert" class="control-alert" role="alert" aria-live="assertive" hidden><strong id="controlAlertTitle"></strong><p id="controlAlertMessage"></p></aside><header><h1 id="title">Quadratic Chabauty for <span data-tex="X_{\mathrm{ns}}^{+}(N)"></span></h1><img class="title-rule" src="/assets/title-rule.svg" alt="" aria-hidden="true"><p id="status" class="status-row">Waiting for run evidence</p></header>
+<section class="panel"><div class="section-head"><h2>Computation</h2><span id="updated" class="section-meta"></span></div><table aria-label="Exclusive timing for the seven main phases"><thead><tr><th>Main phase</th><th class="number">CPU time</th><th class="number wall">Wall time</th></tr></thead><tbody id="phases"></tbody><tfoot><tr class="timing-total"><th>Total</th><td id="totalCpu" class="number"></td><td id="totalWall" class="number wall"></td></tr></tfoot></table><div id="settings" class="run-settings"></div><div class="action-row"><button id="stop" class="secondary-button" hidden>Stop run</button><button id="downloadHtml" class="secondary-button" hidden>Download HTML</button><span id="pagePolicy" class="section-meta" hidden>Closing this page stops its run after a reload grace period. Sleep or connection loss does not.</span><nav id="reports" class="report-links"></nav></div><div id="retryRow" class="action-row" aria-label="After an error"></div></section>
+<section id="preparationEvidence" class="panel" hidden><div class="section-head"><h2>Completed preparation</h2></div><div id="preparationCopy"></div></section>
+<section id="progressPanel" class="panel" aria-live="polite"><div class="section-head"><h2 id="phase">Preparation</h2></div><pre id="description" class="narrative">No calculation has been launched.</pre></section>
+<fieldset id="localHeights" class="panel result-folder" hidden><legend class="folder-label">Local heights at <span id="heightLevel"></span></legend><div id="localHeightContent"></div></fieldset>
+<fieldset id="conclusion" class="panel result-folder" hidden><legend class="folder-label">Rational points on <span id="resultCurve"></span></legend><div id="resultCopy" class="result-copy"></div><div id="precisionStats" class="result-stats"></div><div id="diskResults"></div></fieldset><fieldset id="complement" class="panel result-folder" hidden><legend class="folder-label">Second chart at the same prime</legend><div id="complementContent" class="result-copy"></div></fieldset><fieldset id="combined" class="panel result-folder" hidden><legend class="folder-label">Combined determination</legend><div id="combinedContent" class="result-copy"></div></fieldset><p id="error" class="error" role="alert"></p>
+</main><script>
+const M=QCMath,math=t=>M.html(t),esc=M.escape,$=id=>document.getElementById(id);
+const labels={curve_geometry:'Curve geometry and cohomology',precision_accounting:'Precision accounting',frobenius_structures:'Frobenius and Hecke structures',hodge_structures:'Hodge structures and splitting',height_calculations:'Height preparation and fitting',disk_computations:'Residue disks and QC roots',proof_assembly:'Validation and proof assembly'};
+const runId=new URLSearchParams(location.search).get('run');let generation=null,runActive=true;
+let viewerId=null,pageConnection=null,reconnectTimer=null,refreshTimer=null;
+function connectPage(){
+ if(!runId||!runActive)return;
+ clearTimeout(reconnectTimer);
+ pageConnection?.close();
+ // Keep one page identity across connection retries; sleep is not a new page.
+ const connection=new EventSource('/connection?run='+encodeURIComponent(runId)+'&viewer='+viewerId);
+ pageConnection=connection;
+ connection.onerror=()=>{connection.close();if(runActive&&pageConnection===connection)reconnectTimer=setTimeout(connectPage,1000)};
+}
+addEventListener('pagehide',()=>{
+ clearTimeout(reconnectTimer);pageConnection?.close();
+ if(runId&&runActive&&viewerId)navigator.sendBeacon('/presence',new Blob([JSON.stringify({run:runId,viewer:viewerId,active:false})],{type:'application/json'}));
+});
+addEventListener('pageshow',()=>{viewerId=crypto.randomUUID().replaceAll('-','');connectPage()});
+function duration(s){return s==null?'—':s<60?s.toFixed(2)+' s':s<3600?(s/60).toFixed(2)+' min':(s/3600).toFixed(2)+' h'}
+function polynomial(record,variable='T_p'){
+ const terms=[];
+ for(let power=record.coefficients.length-1;power>=0;power--){
+  const coefficient=record.coefficients[power];if(coefficient==='0')continue;
+  const negative=coefficient.startsWith('-'),absolute=negative?coefficient.slice(1):coefficient;
+  const monomial=power===0?'':power===1?variable:variable+'^{'+power+'}';
+  terms.push((negative?'-':terms.length?'+':'')+(absolute==='1'&&power?'':M.rational(absolute))+monomial);
+ }
+ const value=terms.join('')||'0';
+ // Z denotes the monic mathematical correspondence. Denominator-clearing
+ // scales belong only to QCMod's internal matrix representation.
+ return math(value);
+}
+function padic(value){return math(String(value).replace(/\^([+-]?\d+)/g,'^{$1}').replaceAll('*','\\cdot ').replaceAll('O(','\\mathrm{O}('))}
+// Supersingular colours are independent of the green/red/purple disk kinds.
+const componentPalette=['#327d77','#a2643d','#626da4','#986b8d','#7c843a','#397c9c'];
+function componentColor(id,state){
+ const components=state.conclusion?.local_height_graph?.components||[];
+ const index=components.findIndex(c=>c.id===id);
+ return index<0?'#64716f':componentPalette[index%componentPalette.length];
+}
+function heightValues(coefficients,state){
+ return '<div class="local-height-values" role="table" aria-label="Local height values by correspondence">'+coefficients.map((coefficient,index)=>{
+  const correspondence=state.settings.correspondences?.find(c=>c.index===index+1);
+  const value=math(M.rational(coefficient)+'\\cdot\\log_{'+state.settings.prime+'}('+state.settings.level+')');
+  const label=correspondence?math('Z=')+' '+polynomial(correspondence):math('Z_{'+(index+1)+'}')+' (expression unavailable)';
+  return '<div class="local-height-row" role="row"><span class="local-height-value" role="cell">'+value+'</span><span class="local-height-correspondence" role="cell">for '+label+'</span></div>';
+ }).join('')+'</div>';
+}
+function graphPicture(graph,state){
+ const width=300,height=250,mid=height/2,ordinary=graph.ordinary_count===2?[[150,32],[150,218]]:[[150,38]];
+ const positions=graph.components.map((c,i)=>({component:c,x:60+i*(width-120)/Math.max(1,graph.components.length-1),y:graph.ordinary_count===2?mid:185}));
+ if(positions.length===1)positions[0].x=graph.ordinary_count===2?238:150;
+ let svg='<svg viewBox="0 0 '+width+' '+height+'" class="dual-graph" role="img" aria-labelledby="dualGraphTitle dualGraphDesc"><title id="dualGraphTitle">Semistable dual graph at '+state.settings.level+'</title><desc id="dualGraphDesc">'+graph.ordinary_count+' ordinary vertices and '+positions.length+' supersingular vertices. Each supersingular vertex meets every ordinary vertex. Edge lengths are not drawn to scale.</desc>';
+ for(const node of positions){
+  for(const [index,[x,y]] of ordinary.entries()){
+   const edge=graph.edges.find(e=>e.ordinary===index+1&&e.component_id===node.component.id);
+   svg+='<path d="M '+x+' '+y+' Q '+node.x+' '+y+' '+node.x+' '+node.y+'" class="graph-edge"><title>Edge length '+esc(edge.length)+'</title></path>';
+  }
+ }
+ for(const [index,[x,y]] of ordinary.entries())svg+='<circle cx="'+x+'" cy="'+y+'" r="7" class="ordinary-vertex"/><text x="'+x+'" y="'+(index===0?y-17:y+26)+'" text-anchor="middle" class="graph-label ordinary-label">Ig'+(ordinary.length===1?'':'<tspan baseline-shift="sub" font-size="10">'+(index+1)+'</tspan>')+'</text>';
+ for(const {component:c,x,y} of positions){
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+componentColor(c.id,state)+'" class="supersingular-vertex"><title>Supersingular component, j='+esc(c.j)+', genus '+c.genus+'</title></circle><text x="'+(x-16)+'" y="'+(y+4)+'" text-anchor="end" class="graph-label supersingular-label">j = '+esc(c.j)+'</text>';
+ }
+ const ordinaryCaption=ordinary.length===1?'Ordinary component &lsquo;'+math('\\mathrm{Ig}')+'&rsquo; has genus ':'Ordinary components &lsquo;'+math('\\mathrm{Ig}_1')+'&rsquo; and &lsquo;'+math('\\mathrm{Ig}_2')+'&rsquo; have genus ';
+ return svg+'</svg><figcaption>Semistable dual graph at '+math(String(state.settings.level))+'<br><span class="graph-caption-detail">'+ordinaryCaption+math(String(graph.ordinary_genus))+'.</span></figcaption>';
+}
+function localHeightResults(state){
+ const ended=['finished','incomplete'].includes(state.status),graph=state.conclusion?.local_height_graph;
+ $('localHeights').hidden=!ended;
+ $('heightLevel').innerHTML=math(String(state.settings?.level||'N'));
+ $('resultCurve').innerHTML=math('X_{\\mathrm{ns}}^{+}('+state.settings?.level+')');
+ if(!ended)return;
+ if(graph?.status!=='available'){
+  $('localHeightContent').innerHTML='<p class="graph-unavailable">'+esc(graph?.reason||'The calculation stopped before graph data were recorded.')+'</p>';
+  return;
+ }
+ const cards=graph.components.map(c=>{
+  const points=(c.cm_points||[]).map(point=>'<li><span class="component-point-name">'+(point.number?M.point(point.number):esc(point.id))+'</span><span>discriminant '+(point.discriminant==null?'unavailable':math(String(point.discriminant)))+(point.base?'&nbsp;&nbsp;<strong class="component-point-role">(base point)</strong>':'')+'</span></li>').join('');
+  return '<article class="component-card" style="--component-color:'+componentColor(c.id,state)+'" data-component="'+esc(c.id)+'"><h3><span class="component-dot"></span>Supersingular component '+math('C_E')+', with '+math('j(E)='+c.j)+'.</h3><p class="component-genus">Genus '+math('g='+c.genus)+'</p><p class="component-height-label">Local height values:</p>'+heightValues(c.coefficients,state)+'<div class="component-cm-points"><p>Contains the global CM points:</p>'+(points?'<ul class="component-point-list">'+points+'</ul>':'<p class="muted">None recorded.</p>')+'</div></article>';
+ }).join('');
+ $('localHeightContent').innerHTML='<div class="local-height-layout"><figure class="graph-figure">'+graphPicture(graph,state)+'</figure><div class="component-columns" style="--component-count:'+graph.components.length+'">'+cards+'</div></div>';
+}
+function zeroEvidence(z,state){
+ const exact=z.coordinates?'('+z.coordinates.map(M.rational).join(',')+')':null;
+ const qualification=z.role==='Control'?'(Control point, independent check)':z.role==='Base'?'(Global point used in height fitting; base point)':z.role==='Tautological'?'(Global point used in height fitting)':exact?'(Global point not used in height fitting)':'(Candidate, not used in height fitting)';
+ const targets=z.height_targets?.length?z.height_targets:[null];
+ // Each joint target keeps its correspondence order and point qualification.
+ return targets.map(target=>{
+  let copy='<p class="root-parameter"><span class="result-label">Point with disk parameter</span> '+math('u=')+' '+(z.parameter?padic(z.parameter):'unavailable')+'</p>';
+  if(exact&&z.agreement_precision)copy+='<p><span class="result-label">Agrees with</span> '+math((z.number?'P_{'+z.number+'}=':'')+exact)+' to '+math(String(z.agreement_precision))+' p-adic digits</p>';
+  else if(exact)copy+='<p><span class="result-label">Agrees with</span> '+math((z.number?'P_{'+z.number+'}=':'')+exact)+'; precision unavailable</p>';
+  else copy+='<p><span class="result-label">Agrees with</span> no identified global point</p>';
+  const coefficients=target?.coefficients;
+  copy+='<p class="root-height"><span class="result-label">Local height value:</span> '+(targets.length>1?' <span class="muted">('+math('\\text{target }'+target.index)+')</span>':'')+'</p>';
+  if(coefficients?.length){
+   copy+=heightValues(coefficients,state);
+  }else copy+='<p class="root-height">Unavailable</p>';
+  copy+='<p class="root-qualification">'+qualification+'</p>';
+  if(z.multiple)copy+='<p class="root-role">(Root cluster)</p>';
+  if(z.warning)copy+='<p class="muted">'+esc(z.warning)+'</p>';
+  return '<div class="root-evidence">'+copy+'</div>';
+ }).join('');
+}
+function diskResults(disks,state){
+ const kinds={good_affine:['disk-good','Good affine disk'],finite_bad:['disk-bad','Bad disk'],infinity:['disk-infinite','Infinite disk']};
+ const table=rows=>'<table class="result-disks" aria-label="Common zeroes by residue disk"><tbody>'+rows.map(d=>{
+  const [color,name]=kinds[d.kind]||['','Disk'],omitted=d.kind!=='good_affine';
+  const known=new Map((d.known_points||[]).map(point=>[point.number,point]));
+  for(const zero of d.zeroes)if(zero.number)known.set(zero.number,zero);
+  const marks=[...known.values()].sort((a,b)=>a.number-b.number).map((z,i,points)=>'<span class="point-pip '+(z.role==='Control'?'control-marker':'')+'" style="left:'+((i+1)*100/(points.length+1))+'%;top:50%">'+M.point(z.number)+'</span>').join('');
+  const orb=marks||'<span class="empty-disk">'+(d.state==='empty'?math('\\varnothing'):omitted?math(d.kind==='infinity'?'\\infty':'D_{'+d.number+'}'):math('D_{'+d.number+'}'))+'</span>';
+  const residue=d.kind==='infinity'?'':'<div class="disk-residue">'+math('(\\bar x,\\bar y)=('+d.x+','+d.y+')')+'</div>';
+  let values=omitted?'<p class="uncomputed-result">Not computed on this affine model</p>':'<p class="zeroes-caption">Common zeroes of Coleman functions:</p>';
+  if(!omitted){
+   if(d.state==='empty')values+='<div class="root-line">'+math('\\varnothing')+'</div>';
+   if(d.zeroes.length){
+    values+='<ol class="common-zero-list">'+d.zeroes.map(z=>'<li value="'+z.display_number+'">'+zeroEvidence(z,state)+'</li>').join('')+'</ol>';
+   }
+   if(d.state==='unresolved')values+='<p class="muted">Common zeroes not fully certified</p>';
+   else if(d.state==='uncomputed')values+='<p class="muted">Not yet certified</p>';
+  }
+  return '<tr data-disk="'+esc(d.disk_id)+'" data-state="'+d.state+'"><td class="result-disk-diagram '+color+'"><div class="disk-title">'+name+' '+math('D_{'+d.number+'}')+'</div><div class="disk-orb">'+orb+'</div>'+residue+'</td><td class="disk-zeroes">'+values+'</td></tr>';
+ }).join('')+'</tbody></table>';
+ if(!disks?.length){$('diskResults').innerHTML='';return}
+ const definition='<p class="parameter-definition">'+math('u=t/p,\\quad t=x-x_0')+' on good affine disks; '+math('x_0')+' is the disk centre used in the calculation.</p>'+(state.conclusion.point_display_note?'<p class="parameter-definition">'+esc(state.conclusion.point_display_note)+'</p>':'');
+ $('diskResults').innerHTML='<h3 class="disk-results-title">Residue disks</h3>'+definition+table(disks);
+}
+function determinationCopy(c){const d=c.determination;if(!d||d.status!=='provable')return '';const h=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));return '<p class="zero-summary good"><strong>'+h(d.headline)+'</strong></p><p>'+h(d.statement)+'</p>';}
+function conclusion(state){
+ localHeightResults(state);
+ const c=state.conclusion,ended=['finished','incomplete'].includes(state.status);$('conclusion').hidden=!c&&!ended;if(!c){if(ended){$('precisionStats').innerHTML=[['Working precision',state.settings?.working],['Digits lost',null],['Certified root accuracy',null]].map(([title,value])=>'<div class="result-stat"><small>'+title+'</small><strong>'+(value==null?'Unavailable':math(String(value)))+'</strong></div>').join('');$('resultCopy').innerHTML='<p>The calculation stopped before a result accuracy was certified. See the preserved failure report.</p>'}return;}
+ const working=c.working_precision??c.precision.working??state.settings?.working,achieved=c.precision.root_guarantee;
+ const loss=c.digits_lost??c.precision.digits_lost??(achieved!=null&&working!=null?Math.max(0,working-achieved):null);
+ $('precisionStats').innerHTML=[['Working precision',working],['Digits lost',loss],['Certified root accuracy',achieved]].map(([title,value])=>'<div class="result-stat"><small>'+title+'</small><strong>'+(value==null?'Unproved':math(String(value)))+'</strong>'+(value==null?'':' <span class="muted">digits</span>')+'</div>').join('');
+ if(state.status==='incomplete'&&!c.disks?.length){
+  $('resultCopy').innerHTML='<p>The calculation stopped before root finding produced a residue-disk result. No rational-point bound or root accuracy was established.</p>';
+  $('diskResults').replaceChildren();return;
+ }
+ const p=state.settings?.prime;
+ const roots=(c.disks||[]).filter(d=>d.kind==='good_affine').flatMap(d=>d.zeroes);
+ const inputs=roots.filter(z=>['Tautological','Base'].includes(z.role)).length,controls=roots.filter(z=>z.role==='Control').length;
+ const hasBase=roots.some(z=>z.role==='Base');
+ const summary=c.point_summary;
+ const resultReport=state.report_links?.find(link=>link.title==='Full result report');
+ const assumptions=c.assumptions?.length?' under the '+(resultReport?'<a href="'+esc(resultReport.url)+'" target="_blank">recorded arithmetic hypotheses</a>':'recorded arithmetic hypotheses'):'';
+ let copy=determinationCopy(c)+(summary?.all_accounted_for?'<p class="zero-summary">On this affine patch, the code found at most '+math(String(summary.at_most))+' rational points in good affine disks'+assumptions+', all of which are accounted for by rational CM points. There were '+math(String(summary.fitting_points))+' points used in the height fitting'+(summary.includes_base?' (including the base point)':'')+', and '+math(String(summary.independent_checks))+' independent checks.</p>':'<p class="zero-summary">'+math(String(roots.length))+' common zeroes on the good affine disks: '+math(String(inputs))+' used as input'+(hasBase?' (including the base point)':'')+', '+math(String(controls))+' independent checks. A bound by known rational points has not been established.</p>');
+ if(achieved==null&&!roots.length)copy='<p class="zero-summary">Common zeroes have not yet been certified.</p>';
+ copy+=achieved!=null?'<p class="zero-summary">The zeroes were certified to '+math(String(achieved))+' p-adic digits'+(p?' (modulo '+math(p+'^{'+achieved+'}')+')':'')+'.</p>':'<p class="zero-summary">No root accuracy has been certified.</p>';
+ copy+='<p>Coverage: <span class="good">'+math(String(c.coverage.good_affine))+' good affine disks</span>, <span class="bad">'+math(String(c.coverage.finite_bad))+' bad disks</span>, <span class="infinite">'+math(String(c.coverage.infinity))+' infinite disks</span>.</p>';
+ $('resultCopy').innerHTML=copy;
+ diskResults(c.disks,state);
+}
+let complementLoaded=false,combinedLoaded=false;
+function complementPanel(state){
+ if(complementLoaded||state.status!=='finished'||!runId)return;complementLoaded=true;
+ fetch('/complement?run='+encodeURIComponent(runId),{cache:'no-store'}).then(r=>r.json()).then(c=>{
+  if(!c||c.status!=='finished')return;
+  const p=c.prime,cand=c.candidates||[],existing=c.existing||[];
+  let copy=c.mode==='complete'?'<p>This chart leaves '+math(String(c.uncovered))+' of '+math(String(c.total))+' residue disks at '+math('p='+p)+' uncovered (bad or infinite). A second model at the same prime that is good on all of them would complete the determination of the rational points.</p>':'<p>This chart is a unipatch at '+math('p='+p)+': it covers every residue disk, so no other model is needed for the determination of the rational points. Optionally, a second unipatch at the same prime can be run as an independent cross-check of the roots found in each disk.</p>';
+  if(existing.length)copy+='<p>Complementary runs already submitted: '+existing.map(e=>'<a href="/run?run='+esc(e.run)+'">'+esc(e.model)+'</a> ('+esc(e.status)+')').join(', ')+'.</p>';
+  if(!cand.length){copy+='<p class="muted">No other catalogue model has a certified preview at '+math('p='+p)+' that '+(c.mode==='complete'?'covers all missing disks':'is a unipatch')+'. The determination cannot be completed within the catalogue at this prime.</p>';$('complementContent').innerHTML=copy;$('complement').hidden=false;return}
+  copy+='<p>Models at '+math('p='+p)+' that '+(c.mode==='complete'?'cover all missing disks':'are unipatches')+' (recommended: smallest model; same prime enforced):</p><div class="choices stacked-choices" role="radiogroup">'+cand.map(r=>'<label><input type="radio" name="complement" value="'+esc(r.model)+'" '+(r.model===c.recommended?'checked':'')+' '+(r.feasible?'':'disabled')+'><span>'+esc(r.name)+'</span><span class="muted">'+(c.mode==='complete'?'covers '+r.covers+' of '+r.uncovered+'; ':'')+'good affine '+r.good_affine+' of '+r.proper+'; degrees y/x '+r.degree_y+'/'+r.degree_x+', disc '+r.discriminant_degree+', '+r.coefficient_digits+' digits'+(r.model===c.recommended?'; <span class="rec">recommended</span>':'')+(r.feasible?'':'; not fitting-feasible at this prime, cannot be run')+(r.base_usable?'':'; the base point of this run is not usable there')+'</span></label>').join('')+'</div>';
+  copy+='<div class="action-row"><button id="complementStart">Set up the complementary run</button></div><p class="muted">The menu opens with this model, the same prime, and this run\'s base and controls preselected where they are usable; confirm the points, rank answer and precisions, then submit. When that run finishes, its page shows the disk-by-disk combination with this run.</p>';
+  $('complementContent').innerHTML=copy;$('complement').hidden=false;
+  $('complementStart').onclick=()=>{const m=document.querySelector('input[name=complement]:checked');if(!m)return;const r=cand.find(x=>x.model===m.value);const q=new URLSearchParams({level:c.level,model:m.value,prime:p,base:r.base_usable?c.base:'',controls:r.controls_usable.join(','),rank:c.rank||'',working:c.working,series:c.series,complement_of:runId});location.assign('/?'+q.toString())};
+ }).catch(e=>{$('error').textContent='Complementary-chart lookup failed: '+e.message});
+}
+function combinedPanel(state){
+ if(combinedLoaded||state.status!=='finished'||!runId)return;
+ const links=state.links||{};const partner=links.complement_of||(links.complemented_by||[])[0];if(!partner)return;combinedLoaded=true;
+ const first=links.complement_of?partner:runId,second=links.complement_of?runId:partner;
+ fetch('/combine?run='+encodeURIComponent(first)+'&with='+encodeURIComponent(second),{cache:'no-store'}).then(async r=>{const v=await r.json();if(!r.ok)throw Error(v.error||'unavailable');return v}).then(v=>{
+  const kind=k=>k==='good_affine'?'<span class="good">good</span>':k==='infinity'?'<span class="infinite">infinite</span>':'<span class="bad">bad</span>';
+  const cell=c=>kind(c.kind)+(c.kind==='good_affine'?' / '+esc(c.state)+' / '+c.roots+' root'+(c.roots===1?'':'s')+(c.points.length?' / '+c.points.map(x=>esc(x.replace(/^nsplus\d+-/,''))).join(', '):''):'');
+  let copy='<p>Runs <a href="/run?run='+esc(first)+'">'+esc(v.first.model)+'</a> and <a href="/run?run='+esc(second)+'">'+esc(v.second.model)+'</a> at '+math('p='+v.prime)+'. Each canonical residue disk is assigned to the first chart where it is good affine; disks good on both are cross-checked (same number of roots, same recognised points).</p>';
+  const V=v.verdict;
+  copy+='<div class="result-stats">'+[['Coverage',V.coverage_complete?'complete':v.missing.length+' disk(s) uncovered'],['Cross-checks',V.consistent?'consistent':v.mismatches.length+' disagreement(s)'],['Resolution',V.all_resolved?'all disks resolved':v.unresolved.length+' unresolved'],['Certified digits',v.minimum_root_guarantee==null?'unproved':String(v.minimum_root_guarantee)]].map(([t,x])=>'<div class="result-stat"><small>'+t+'</small><strong>'+esc(x)+'</strong></div>').join('')+'</div>';
+  copy+=V.provable?'<p class="zero-summary good">Every residue disk at '+math('p='+v.prime)+' is handled by a chart on which it is good affine, every such disk is resolved, and the disks visible to both charts agree. The rational points of the proper curve are therefore exactly the '+math(String(v.points.length))+' points listed below'+(v.rank_conditional?', conditional on the rank hypothesis':'')+', under the recorded arithmetic hypotheses.</p>':'<p class="zero-summary">The combination does not yet give a complete provable determination: '+(V.coverage_complete?'':'some disks are good on neither chart; ')+(V.consistent?'':'the charts disagree on a shared disk; ')+(V.all_resolved?'':'some responsible disks have unresolved roots; ')+'see the table.</p>';
+  copy+='<p>Rational points (coordinates on the chart responsible for the disk): '+v.points.map(x=>esc(x.id.replace(/^nsplus\d+-/,''))+' '+math('('+x.coordinates.map(M.rational).join(',')+')')+' <span class="muted">['+esc(x.chart)+']</span>').join('; ')+'.</p>';
+  copy+='<table><thead><tr><th>Canonical disk</th><th>'+esc(v.first.model)+'</th><th>'+esc(v.second.model)+'</th><th>Responsible</th><th>Cross-check</th></tr></thead><tbody>'+v.disks.map(r=>'<tr><td>'+esc(r.disk.replace(/^nsplus\d+:p\d+:/,''))+'</td><td>'+cell(r.first)+'</td><td>'+cell(r.second)+'</td><td>'+(r.responsible?esc(r.responsible):'<span class="bad">none</span>')+'</td><td>'+(r.consistent==null?'':r.consistent?'<span class="good">agree</span>':'<span class="bad">disagree</span>')+'</td></tr>').join('')+'</tbody></table>';
+  if(v.unresolved.length)copy+='<p>Unresolved: '+v.unresolved.map(u=>esc(u.disk)+' ('+esc(u.chart)+' chart, '+u.roots.length+' unidentified root(s))').join('; ')+'.</p>';
+  copy+='<p class="muted">'+esc(v.scope)+' <a href="/report?run='+esc(second)+'&file=combined_report.md" target="_blank">Combined report</a>.</p>';
+  $('combinedContent').innerHTML=copy;$('combined').hidden=false;
+ }).catch(e=>{$('combinedContent').innerHTML='<p class="muted">Combination not available yet: '+esc(e.message)+'</p>';$('combined').hidden=false;combinedLoaded=false});
+}
+async function refresh(){try{
+ const response=await fetch('/status'+(runId?'?run='+encodeURIComponent(runId):''),{cache:'no-store'});if(!response.ok)throw Error('Status unavailable');const state=await response.json();
+ runActive=['running','queued'].includes(state.status);
+ $('controlAlert').hidden=!state.control_alert;
+ if(state.control_alert){$('controlAlertTitle').textContent=state.control_alert.title;$('controlAlertMessage').textContent=state.control_alert.message;}
+ if(!runActive){clearTimeout(reconnectTimer);clearInterval(refreshTimer);pageConnection?.close()}
+ M.title(state.settings?.level||'N');
+ if(state.control_alert)document.title=(state.control_alert.control?'CONTROL FAILURE':'VALIDATION FAILURE')+' — Quadratic Chabauty';
+ $('status').textContent=state.status==='finished'?('Calculation complete.'+(state.conclusion?.determination?.status==='provable'?' '+state.conclusion.determination.headline:'')):state.message||(state.status==='incomplete'?'Incomplete calculation':state.status==='queued'?'Preparing run':'Calculation running');$('status').classList.toggle('error',state.status==='incomplete');
+ if(state.settings)$('settings').innerHTML='<table class="run-parameters" aria-label="Run parameters"><tbody>'+[['Model :',state.settings.model_url?'<a href="'+esc(state.settings.model_url)+'" target="_blank">'+esc(state.settings.model)+'</a>':esc(state.settings.model)],['Prime '+math('p')+':',math(String(state.settings.prime))],['Precision (p-adic) :',math(String(state.settings.working))],['Precision (series) :',math(String(state.settings.series))],['Correspondences used:',state.settings.correspondences?.length?'<div class="correspondence-list">'+state.settings.correspondences.map(c=>'<span>'+polynomial(c)+'</span>').join('')+'</div>':state.status==='incomplete'?'Not reached':state.status==='finished'?'Unavailable in this run’s recorded output':'Awaiting fresh computation'],['Minimal polynomial of '+math('T_p')+':',state.settings.minimal_polynomial?polynomial(state.settings.minimal_polynomial,'t'):'Awaiting fresh computation']].map(([label,value])=>'<tr><th scope="row">'+label+'</th><td>'+value+'</td></tr>').join('')+'</tbody></table>';
+ $('stop').hidden=!runId||!runActive;
+ $('downloadHtml').hidden=!runId||!['finished','incomplete'].includes(state.status);
+ $('downloadHtml').dataset.level=state.settings?.level;
+ $('downloadHtml').dataset.prime=state.settings?.prime;
+ $('pagePolicy').hidden=!runId||!runActive;
+ $('reports').replaceChildren();for(const link of state.report_links||[]){const a=document.createElement('a');a.href=link.url;a.textContent=link.title;a.target='_blank';$('reports').append(a)}
+ if(['finished','incomplete'].includes(state.status)){const a=document.createElement('a');a.href='/';a.textContent='New run';$('reports').append(a)}
+ if(state.status==='incomplete'&&state.choices){const c=state.choices,q=o=>'/?'+new URLSearchParams(o).toString();
+  for(const [text,href] of [['Back to the settings for this model and prime',q({level:c.level,model:c.model,prime:c.prime,base:c.base||'',controls:(c.controls||[]).join(','),rank:c.rank||'',working:c.working,series:c.series,stage:'settings'})],['Back to this level',q({level:c.level,stage:'level'})]]){const b=document.createElement('button');b.type='button';b.className='secondary-button';b.textContent=text;b.onclick=()=>location.assign(href);$('retryRow').append(b)}}
+ $('phases').replaceChildren();for(const row of state.phases){const tr=document.createElement('tr');if(row.id===state.current_phase)tr.className='active';for(const [text,cls] of [[row.name,''],[(state.active_estimate?.phase===row.id?'≈ '+duration(row.cpu_seconds+state.active_estimate.additional_cpu_seconds):duration(row.cpu_seconds)),'number'],[duration(row.wall_seconds),'number wall']]){const td=document.createElement('td');td.textContent=text;td.className=cls;tr.append(td)}$('phases').append(tr)}
+ $('totalCpu').textContent=(state.active_estimate?'≈ ':'')+duration(state.phases.reduce((sum,row)=>sum+row.cpu_seconds,0)+(state.active_estimate?.additional_cpu_seconds||0));
+ $('totalWall').textContent=duration(state.phases.reduce((sum,row)=>sum+row.wall_seconds,0));
+ if(generation!==state.generation){$('description').textContent='';generation=state.generation}
+ $('phase').textContent=state.status==='finished'?'Calculation finished':state.status==='incomplete'?'Where the calculation stopped':labels[state.current_phase]||'Preparation';
+ $('progressPanel').hidden=state.status==='finished';
+ $('description').textContent=(state.current_substep?'Current substep: '+state.current_substep.replaceAll('_',' ')+'\n\n':'')+(state.description||[]).join('\n');
+ $('updated').textContent=new Date(state.updated_at).toLocaleTimeString();$('error').textContent=(state.accounting_errors||[]).join('; ');conclusion(state);complementPanel(state);combinedPanel(state);
+ const prep=state.preparation;
+ $('preparationEvidence').hidden=state.status!=='incomplete'||!prep;
+ if(prep){const c=prep.coverage;$('preparationCopy').innerHTML='<p>Preparation passed in '+duration(prep.cpu_seconds)+' CPU time. It enumerated '+math(String(c.good_affine+c.finite_bad+c.infinity))+' residue disks: <span class="good">'+math(String(c.good_affine))+' good affine</span>, <span class="bad">'+math(String(c.finite_bad))+' bad</span> and <span class="infinite">'+math(String(c.infinity))+' infinite</span>.</p><p>The Hecke minimal polynomial has degree '+math(String(prep.minimal_polynomial_degree))+' and the pairing space has dimension '+math(String(prep.pairing_dimension))+'. Fresh local-height vectors were computed and checked for '+math(String(prep.height_vectors))+' correspondences, with zero at the selected base point. These preparation results do not establish height-fit rank, control recovery or QC roots.</p>'}
+}catch(error){$('error').textContent=error.message+'; showing the last available evidence. A display connection failure does not stop the calculation.'}}
+$('stop').onclick=async()=>{await fetch('/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run:runId})});$('stop').disabled=true;refresh()};
+M.render();refresh();refreshTimer=setInterval(refresh,1000);
+</script><script src="/assets/export.js"></script></body></html>

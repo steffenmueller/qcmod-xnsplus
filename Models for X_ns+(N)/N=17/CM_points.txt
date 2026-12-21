@@ -1,0 +1,25 @@
+// X_ns^+(17): complete rational CM list; Magma-loadable factual table.
+// Entry: <stable ID, order discriminant D, j, intrinsic horizontal key>.
+// Key: <bad prime, supersingular j mod 17, |Aut(E)/{+1,-1}|>.
+// Match this key to a freshly computed LocalHeights_nsplus.m graph.
+// Subtract the chosen base component potential; no height is cached here.
+// j=0 and j=8 label the two horizontal components. Coarse weights 3 and1
+// distinguish them in the freshly generated Brandt component list.
+// For j=0 the mu_3 action is defined over F_(17^2)=F_17[a]/(a^2+a+1);
+// the coarse horizontal component itself descends to F_17.
+// Identification: primary LMFDB canonical model4796 and j-map5006;
+// exact canonical isomorphism plus trivial geometric automorphism group
+// (Gonzalez, JTNB29(2017), Proposition3.2(1), p544) prove modular control.
+// Exact certificates (not distributed): Geometric certificates/identification/N17_*.json.
+// Rational j implies class number one; these seven inert orders exhaust
+// the rational CM points. This is not a new all-rational-point theorem.
+CurveCMLevel:=17;
+CurveCMPoints:=[*
+<"nsplus17-P001",-3,0,<17,0,3>>,
+<"nsplus17-P002",-7,-3375,<17,8,1>>,
+<"nsplus17-P003",-11,-32768,<17,8,1>>,
+<"nsplus17-P004",-12,54000,<17,8,1>>,
+<"nsplus17-P005",-27,-12288000,<17,8,1>>,
+<"nsplus17-P006",-28,16581375,<17,0,3>>,
+<"nsplus17-P007",-163,-262537412640768000,<17,8,1>>
+*];

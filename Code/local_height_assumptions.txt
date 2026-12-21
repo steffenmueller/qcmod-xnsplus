@@ -1,0 +1,41 @@
+Adopted mathematical premises for the X_ns^+(N) computations
+============================================================
+
+This records the researcher's adopted premises, not an independent proof of
+the local-height theorem. The control-policy and normalization corrections
+of October 2026 are incorporated.
+
+For X_ns^+(N), every global rational point is assumed to specialize to a
+horizontal component of the bad-prime graph at N. Ordinary components and
+interior edge positions are excluded as rational-point specialization states;
+ordinary and toric data still enter the graph potential calculation.
+
+Use exactly the bundled Code/LocalHeights_nsplus.m. Record its local path and
+SHA-256 before each run. Compute all graph, polynomial and local-height data
+afresh for the actual level, Hecke prime and degree bound. In the current
+monic_trace_zero normalization, master/batch values receive no extra division
+by 2g. Every final and auxiliary polynomial is checked exactly against the
+computed constraint matrix and the full H^1 trace row.
+
+If a[i,C] is the fresh rational graph-potential coefficient for correspondence
+i and horizontal component C, subtract the chosen base component C_b. In the
+fixed QCModNsPlusAwayAtVertex convention the away-height contribution is
+
+    -(a[i,C] - a[i,C_b]) * log_p(N).
+
+The sign is the native adapter's convention_scale, checked from that bundled
+source, and is never fitted or selected using control residuals. Components
+for the base and exactly two fitting points are identified from exact CM
+j-invariants and intrinsic horizontal keys against the newly computed graph.
+
+Controls are used only for coordinate matching after independent searches
+over all permitted marginal horizontal targets and common-root intersection.
+They are not seeds, fitting observations or prescribed local-height targets.
+The base and point partition are frozen before native arithmetic starts.
+
+Rank(J(Q)) = genus, the required logarithm-map isomorphism, and applicability
+of this local-height theorem are separate premises. A rank answer of Yes does
+not establish the other premises. Normal runtime rank, consistency, precision
+and root checks remain enabled; optional dense cohomology validation and a
+direct logarithm-rank certificate default off. Results are not independently
+certified end to end. Report achieved precision, omitted disks and candidates.

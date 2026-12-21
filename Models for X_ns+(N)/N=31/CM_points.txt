@@ -1,0 +1,18 @@
+// X_ns^+(31): all eight rational CM points, exactly identified.
+// Entry: <stable ID, order discriminant D, j, intrinsic horizontal key>.
+// Key: <bad prime, supersingular j modN, |Aut(E)/{+1,-1}|>.
+// Resolve the key afresh with CM_adapter_N29_N31.m in the parent directory.
+// The Phi_2/Brandt graph match distinguishes the repeated generic weights.
+// Consume the freshly computed LocalHeights_nsplus.m potentials; subtract
+// the chosen base component. No local height, correspondence or base is stored.
+CurveCMLevel:=31;
+CurveCMPoints:=[*
+<"nsplus31-P001",-163,-262537412640768000,<31,4,1>>,
+<"nsplus31-P002",-67,-147197952000,<31,23,2>>,
+<"nsplus31-P003",-19,-884736,<31,4,1>>,
+<"nsplus31-P004",-7,-3375,<31,4,1>>,
+<"nsplus31-P005",-8,8000,<31,2,1>>,
+<"nsplus31-P006",-28,16581375,<31,2,1>>,
+<"nsplus31-P007",-16,287496,<31,2,1>>,
+<"nsplus31-P008",-4,1728,<31,23,2>>
+*];
